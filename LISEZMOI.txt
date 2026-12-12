@@ -1,0 +1,43 @@
+BMS – PRÉSENCE DU PERSONNEL (version synchronisée)
+===================================================
+
+A. CRÉER LA BASE EN LIGNE (gratuit, 10 minutes, une seule fois)
+ 1. Créez un compte sur supabase.com puis un nouveau projet (choisissez une région proche, ex. Europe).
+ 2. Dans le projet : menu « SQL Editor » > « New query » > collez tout le contenu du fichier supabase.sql > « Run ».
+ 3. Menu « Project Settings » > « API » : notez
+      - l’adresse du projet (Project URL), ex. https://abcdxyz.supabase.co
+      - la clé publique (anon public ou publishable key)
+
+B. CHOISIR UN CODE BOUTIQUE
+ Inventez un code long et secret (12 caractères minimum), ex. BMS-7f3k-92xq-ml48.
+ Il sert de mot de passe : seuls les appareils qui le connaissent peuvent lire ou écrire les données.
+ Ne le partagez qu’avec votre équipe.
+
+C. METTRE LE SITE EN LIGNE
+ 1. (Option conseillée) Ouvrez config.js, remplissez url, key et shop avec vos 3 informations. Tous les appareils seront alors connectés automatiquement.
+ 2. Déposez tout le dossier sur Netlify (app.netlify.com/drop), Cloudflare Pages ou GitHub Pages.
+ 3. Ouvrez l’adresse obtenue (https://...) sur chaque appareil, puis installez l’application :
+      Android/Chrome : menu ⋮ > Installer l’application
+      iPhone/iPad/Safari : Partager > Sur l’écran d’accueil
+      PC/Chrome ou Edge : icône d’installation dans la barre d’adresse
+
+D. SI VOUS N’AVEZ PAS REMPLI config.js
+ Sur chaque appareil : ouvrez « Synchronisation entre appareils », saisissez les 3 informations, cliquez « Connecter ».
+
+E. CODE GÉRANT ET MOTIFS D'ABSENCE (nouveau)
+ - Si vous aviez déjà exécuté une ancienne version de supabase.sql, exécutez à nouveau le nouveau fichier (sans risque).
+ - Ouvrez « Espace gérant » : laissez le premier champ vide, tapez un code dans « Nouveau code » (4 caractères minimum, mieux : 6 ou plus) puis « Enregistrer le code ».
+ - Ensuite, sur les appareils des employés, la liste est verrouillée : ils pointent mais ne peuvent ni ajouter, ni retirer d'employé, ni restaurer une sauvegarde. Le verrou est vérifié par le serveur.
+ - Sur votre appareil : « Espace gérant », tapez le code, « Déverrouiller ».
+ - Pour changer ou retirer le code : tapez l'ancien dans le premier champ, le nouveau (ou rien) dans le second.
+ - Pour chaque absent ou retardataire, un menu « Motif » apparaît (Maladie, Congé, Permission, Transport, Sans motif, Autre). Le motif figure dans le rapport, et le bilan du mois compte les absences « sans motif ».
+ - Les employés peuvent encore modifier les pointages et les motifs ; seul le gérant gère la liste.
+
+F. FONCTIONNEMENT
+ - Les pointages se synchronisent en quelques secondes entre téléphones, tablettes et PC.
+ - Sans internet, l’application fonctionne et enregistre sur l’appareil ; elle envoie les données au retour du réseau.
+ - Si deux personnes modifient le même employé en même temps, le changement le plus récent gagne.
+ - Si vous aviez déjà des données sur un appareil, le bouton « Connecter » les envoie vers la base (faites d’abord une sauvegarde par précaution).
+
+G. SÉCURITÉ
+ La clé publique est visible dans le site : c’est normal. La protection repose sur le code boutique (long et secret) et sur le fait que la table n’est pas lisible directement. Si le code fuit, changez-le : les données resteront sous l’ancien code.

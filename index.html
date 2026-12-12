@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMS – Présence du personnel</title>
+<meta name="claude:search" content="Application de contrôle de présence : on ajoute une liste de personnes (élèves, employés, participants), puis on marque chacune présente, absente ou en retard pour la séance du jour. Compteurs en direct, recherche, rapport à copier. Appel, feuille de présence, pointage.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#14212b;--muted:#5c6b77;--line:#d5dde4;--pres:#1f8a5b;--pres-bg:#dff3e9;--abs:#c8402f;--abs-bg:#fbe4e0;--late:#b7791f;--late-bg:#faefd4;--accent:#14212b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171d;--surface:#18232b;--ink:#e8eef2;--muted:#93a3af;--line:#2b3a45;--pres:#4cc38a;--pres-bg:#16382a;--abs:#ff7b69;--abs-bg:#42201c;--late:#f0b84f;--late-bg:#3d3017;--accent:#e8eef2}}
+:root[data-theme="dark"]{--bg:#0f171d;--surface:#18232b;--ink:#e8eef2;--muted:#93a3af;--line:#2b3a45;--pres:#4cc38a;--pres-bg:#16382a;--abs:#ff7b69;--abs-bg:#42201c;--late:#f0b84f;--late-bg:#3d3017;--accent:#e8eef2}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=date],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grow{flex:1 1 180px}
+button{cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+button.main{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.count{border-radius:8px;padding:10px 12px}
+.count b{display:block;font-size:2rem;line-height:1;font-weight:800}
+.count span{font-size:.9rem}
+.c-p{background:var(--pres-bg);color:var(--pres)}.c-a{background:var(--abs-bg);color:var(--abs)}.c-l{background:var(--late-bg);color:var(--late)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:12px;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.pct{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+ul{list-style:none;margin:12px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+li .name{flex:1 1 140px;font-weight:600;overflow-wrap:anywhere}
+li.s-p .name{color:var(--pres)}li.s-a .name{color:var(--abs)}li.s-l .name{color:var(--late)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:8px 12px;background:transparent;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true].p{background:var(--pres);color:#fff}
+.seg button[aria-pressed=true].a{background:var(--abs);color:#fff}
+.seg button[aria-pressed=true].l{background:var(--late);color:#fff}
+.t{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:8px}
+.del{border:0;background:transparent;color:var(--muted);padding:6px 8px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+body.locked .mgronly{display:none!important}
+select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.why{flex:1 0 100%;color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);text-align:center;padding:24px 8px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+textarea{width:100%;min-height:120px;resize:vertical}
+.hide{display:none}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.msg{color:var(--muted);font-size:.9rem;min-height:1.3em}
+@media print{.noprint{display:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<script src="config.js"></script>
+<meta name="theme-color" content="#14212b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BMS Présence">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<h1>BMS – Présence du personnel</h1>
+<p class="sub">Marquez chaque employé présent, en retard ou absent. Chaque jour est conservé : changez la date pour revoir un jour passé.</p>
+
+<p class="msg" id="sync"></p>
+<div class="row noprint">
+  <input type="text" id="session" class="grow" placeholder="Boutique ou équipe (ex. Boutique BMS)" aria-label="Boutique ou équipe">
+  <input type="date" id="date" aria-label="Date">
+</div>
+
+<div class="board noprint mgronly">
+  <form id="addForm" class="row" onsubmit="return false">
+    <input type="text" id="newName" class="grow" placeholder="Nom de l’employé" aria-label="Nom de l’employé" autocomplete="off">
+    <button class="main" id="addBtn" type="button">Ajouter</button>
+  </form>
+  <details>
+    <summary>Ajouter tous les employés d’un coup</summary>
+    <p class="msg">Un nom par ligne.</p>
+    <textarea id="bulk" placeholder="Awa Diop&#10;Moussa Fall&#10;Fatou Ndiaye"></textarea>
+    <div class="row" style="margin-top:8px"><button id="bulkBtn" type="button">Importer la liste</button></div>
+  </details>
+</div>
+
+<div class="board" aria-live="polite">
+  <div class="counts">
+    <div class="count c-p"><b id="nP">0</b><span>Présents</span></div>
+    <div class="count c-a"><b id="nA">0</b><span>Absents</span></div>
+    <div class="count c-l"><b id="nL">0</b><span>En retard</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bP" style="background:var(--pres)"></i><i id="bL" style="background:var(--late)"></i><i id="bA" style="background:var(--abs)"></i></div>
+  <p class="pct" id="pct"></p>
+</div>
+
+<div class="row noprint">
+  <input type="text" id="search" class="grow" placeholder="Rechercher un nom" aria-label="Rechercher un nom">
+  <button id="allP" type="button">Tous présents</button>
+  <button id="clearS" type="button">Remettre à zéro</button>
+</div>
+<div class="tabs noprint" id="tabs">
+  <button type="button" data-f="all" aria-pressed="true">Tous</button>
+  <button type="button" data-f="u" aria-pressed="false">Non pointés</button>
+  <button type="button" data-f="a" aria-pressed="false">Absents</button>
+  <button type="button" data-f="l" aria-pressed="false">En retard</button>
+</div>
+
+<ul id="list"></ul>
+
+<div class="board noprint" style="margin-top:24px">
+  <div class="row">
+    <button class="main" id="reportBtn" type="button">Générer le rapport</button>
+    <button id="delAll" class="mgronly" type="button">Supprimer toute la liste</button>
+  </div>
+  <p class="msg" id="msg"></p>
+  <textarea id="report" class="hide" readonly aria-label="Rapport de présence"></textarea>
+  <div class="row hide" id="copyRow" style="margin-top:8px"><button id="copyBtn" type="button">Copier le rapport</button></div>
+</div>
+<div class="board">
+  <div class="row"><b class="grow">Bilan du mois</b><input type="month" id="month" aria-label="Mois"><button id="csvBtn" type="button" class="noprint">Exporter en CSV</button></div>
+  <div style="overflow-x:auto"><table id="stats"></table></div>
+</div>
+<details class="board noprint"><summary>Espace gérant</summary>
+  <p class="msg" id="mgrMsg">Le code gérant empêche les employés d’ajouter ou de retirer des personnes.</p>
+  <div class="row"><input type="password" id="mgrCode" class="grow" placeholder="Code gérant actuel" autocomplete="off" aria-label="Code gérant actuel"><button id="mgrUnlock" type="button">Déverrouiller</button></div>
+  <div class="row" style="margin-top:8px"><input type="password" id="mgrNew" class="grow" placeholder="Nouveau code (vide = retirer le code)" autocomplete="off" aria-label="Nouveau code gérant"><button id="mgrSet" type="button">Enregistrer le code</button></div>
+</details>
+<details class="board noprint"><summary>Synchronisation entre appareils</summary>
+  <p class="msg">Renseignez les 3 informations de votre base en ligne (voir le fichier LISEZMOI). Le code boutique sert de mot de passe : gardez-le secret.</p>
+  <div class="row"><input type="text" id="cfgUrl" class="grow" placeholder="Adresse du projet (https://xxxx.supabase.co)" aria-label="Adresse du projet"></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="cfgKey" class="grow" placeholder="Clé publique (anon ou publishable)" aria-label="Clé publique"></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="cfgShop" class="grow" placeholder="Code boutique (12 caractères minimum)" aria-label="Code boutique"><button class="main" id="cfgBtn" type="button">Connecter</button></div>
+</details>
+<details class="board noprint mgronly"><summary>Sauvegarde et restauration</summary>
+  <p class="msg">Les données restent sur cet appareil. Créez une sauvegarde pour les garder ailleurs ou les retrouver sur un autre téléphone.</p>
+  <div class="row"><button id="bkBtn" type="button">Créer la sauvegarde</button><button id="rsBtn" type="button">Restaurer depuis le texte</button></div>
+  <p class="msg" id="msg2"></p>
+  <textarea id="backup" placeholder="Collez ici une sauvegarde pour la restaurer"></textarea>
+</details>
+</main>
+
+<script>
+var KEY="presence-v1";
+var S={session:"",date:"",people:[]};  // status: "" | p | a | l
+var filter="all";
+var $=function(i){return document.getElementById(i)};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.people))S=d}}catch(e){}}
+function snap(){if(!S.date)return;S.hist=S.hist||{};var d={},k=0;S.people.forEach(function(p){if(p.s||p.ts){d[p.id]=[p.s||"",p.t||"",p.ts||0,p.note||""];k++}});if(k)S.hist[S.date]=d;else delete S.hist[S.date]}
+function applyDate(){S.people.forEach(function(p){var r=(S.hist[S.date]||{})[p.id];p.s=r?r[0]:"";p.t=r?r[1]:"";p.ts=r?(r[2]||0):0;p.note=r?(r[3]||""):""})}
+function persist(){snap();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var CFG={url:"",key:"",shop:""},dirty={},syncing=false,tm=null,timer=null;
+function sigOf(){return JSON.stringify([S.session,S.people.map(function(p){return [p.id,p.n]})])}
+function save(){persist();if(!on())return;var g=sigOf();if(g!==S.sig){S.sig=g;S.sv=Date.now();dirty.staff=1;persist()}dirty["day:"+S.date]=1;clearTimeout(tm);tm=setTimeout(flush,1200)}
+function status(t){var e=$("sync");if(e)e.textContent=t}
+function cfgLoad(){try{var c=JSON.parse(localStorage.getItem("bms-cfg"));if(c)CFG=c}catch(e){}var b=window.BMS_CONFIG||{};["url","key","shop"].forEach(function(k){if(!CFG[k]&&b[k])CFG[k]=b[k]})}
+function fillCfg(){$("cfgUrl").value=CFG.url||"";$("cfgKey").value=CFG.key||"";$("cfgShop").value=CFG.shop||""}
+function on(){return !!(CFG.url&&CFG.key&&CFG.shop&&CFG.shop.length>=12)}
+function api(fn,body){return fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text().then(function(t){return t?JSON.parse(t):null})})}
+function pull(all){return api("bms_get",{p_shop:CFG.shop,p_keys:all?null:["staff","day:"+S.date]})}
+function merge(rows){var ch=false;rows.forEach(function(r){
+  if(r.rk==="staff"){var v=r.rv||{};if((v.v||0)>(S.sv||0)){S.sv=v.v;S.session=v.session||"";S.people=(v.people||[]).map(function(x){return{id:x.id,n:x.n,s:"",t:"",ts:0}});S.sig=sigOf();ch=true}}
+  else if(r.rk.indexOf("day:")===0){var d=r.rk.slice(4),loc=S.hist[d]||{},rem=r.rv||{};Object.keys(rem).forEach(function(id){if(!loc[id]||(rem[id][2]||0)>(loc[id][2]||0)){loc[id]=rem[id];ch=true}});S.hist[d]=loc}});
+  if(ch){applyDate();$("session").value=S.session||""}return ch}
+function flush(){if(!on()||syncing)return Promise.resolve();var ks=Object.keys(dirty);if(!ks.length)return Promise.resolve();syncing=true;dirty={};
+  return Promise.all(ks.map(function(k){var v=k==="staff"?{v:S.sv||Date.now(),session:S.session,people:S.people.map(function(p){return{id:p.id,n:p.n}})}:(S.hist[k.slice(4)]||{});return api("bms_put",{p_shop:CFG.shop,p_k:k,p_v:v,p_mgr:MGR||null})}))
+  .then(function(){status("Synchronisé à "+nowT())}).catch(function(){ks.forEach(function(k){dirty[k]=1});status("Hors ligne : sera synchronisé dès que possible")}).then(function(){syncing=false})}
+function poll(){if(!on()||document.hidden)return;persist();pull(false).then(function(rows){if(merge(rows||[])){persist();render()}return flush().then(checkMgr)}).catch(function(){status("Hors ligne : sera synchronisé dès que possible")})}
+function startSync(first){if(!on()){status("Mode local : les données restent sur cet appareil.");return}
+  status("Connexion…");persist();
+  pull(true).then(function(rows){rows=rows||[];var st=rows.filter(function(r){return r.rk==="staff"})[0];var ch=merge(rows);
+    if(!st){S.sv=S.sv||Date.now();S.sig=sigOf();dirty.staff=1}else if((S.sv||0)>(st.rv.v||0))dirty.staff=1;
+    if(first===true&&arguments.length&&window.__full){Object.keys(S.hist).forEach(function(d){dirty["day:"+d]=1})}
+    dirty["day:"+S.date]=1;if(ch)render();persist();return flush().then(checkMgr)})
+  .catch(function(){status("Connexion impossible : vérifiez l’adresse, la clé et le code boutique.")});
+  if(!timer){timer=setInterval(poll,12000);document.addEventListener("visibilitychange",poll)}}
+$("cfgBtn").onclick=function(){CFG={url:$("cfgUrl").value.trim(),key:$("cfgKey").value.trim(),shop:$("cfgShop").value.trim()};
+  if(CFG.shop.length<12){status("Le code boutique doit faire au moins 12 caractères.");return}
+  try{localStorage.setItem("bms-cfg",JSON.stringify(CFG))}catch(e){}window.__full=true;startSync(true)};
+var MGR="";try{MGR=localStorage.getItem("bms-mgr")||""}catch(e){}
+var WHY=["Maladie","Congé","Permission","Transport","Sans motif","Autre"];
+function reasonSel(p){if(p.s!=="a"&&p.s!=="l")return "";
+  return '<label class="why">Motif <select data-note="'+p.id+'"><option value="">À préciser</option>'+WHY.map(function(w){return '<option'+(p.note===w?' selected':'')+'>'+w+'</option>'}).join("")+'</select></label>'}
+$("list").addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.note;if(!id)return;
+  S.people.forEach(function(p){if(p.id===id){p.note=e.target.value;p.ts=Date.now()}});save();render()});
+function applyLock(r){document.body.classList.toggle("locked",r==="bad");
+  $("mgrMsg").textContent=r==="none"?"Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.":r==="ok"?"Mode gérant actif sur cet appareil.":"Liste verrouillée : seul le gérant peut ajouter ou retirer des employés."}
+function checkMgr(){if(!on()){$("mgrMsg").textContent="Le code gérant nécessite la synchronisation (voir « Synchronisation entre appareils »).";return Promise.resolve()}
+  return api("bms_check",{p_shop:CFG.shop,p_mgr:MGR}).then(applyLock).catch(function(){})}
+$("mgrUnlock").onclick=function(){MGR=$("mgrCode").value;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";
+  checkMgr().then(function(){if(document.body.classList.contains("locked"))$("mgrMsg").textContent="Code incorrect."})};
+$("mgrSet").onclick=function(){if(!on()){checkMgr();return}var old=$("mgrCode").value||MGR,nw=$("mgrNew").value;
+  api("bms_mgr",{p_shop:CFG.shop,p_old:old,p_new:nw}).then(function(){MGR=nw;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";$("mgrNew").value="";return checkMgr()})
+  .catch(function(){$("mgrMsg").textContent="Échec : saisissez d’abord le code gérant actuel dans le premier champ (4 caractères minimum pour le nouveau)."})};
+function stats(){var m=$("month").value,rows=S.people.map(function(p){return{n:p.n,p:0,l:0,a:0,u:0}}),idx={};S.people.forEach(function(p,i){idx[p.id]=i});
+  Object.keys(S.hist).forEach(function(d){if(d.indexOf(m)!==0)return;var day=S.hist[d];Object.keys(day).forEach(function(id){var i=idx[id];if(i!==undefined&&day[id][0]){rows[i][day[id][0]]++;if(day[id][0]==="a"&&(!day[id][3]||day[id][3]==="Sans motif"))rows[i].u++}})});
+  return rows.sort(function(a,b){return a.n.localeCompare(b.n,"fr")})}
+function renderStats(){var r=stats(),h="<tr><th>Employé</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Sans motif</th></tr>";
+  r.forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+x.p+"</td><td>"+x.l+"</td><td>"+x.a+"</td><td>"+x.u+"</td></tr>"});
+  $("stats").innerHTML=r.length?h:"<tr><td>Aucun employé pour le moment.</td></tr>"}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function addNames(names){
+  var have=S.people.map(function(p){return p.n.toLowerCase()});var n=0;
+  names.forEach(function(raw){var t=raw.trim().replace(/\s+/g," ");if(!t||have.indexOf(t.toLowerCase())>-1)return;S.people.push({id:uid(),n:t,s:""});have.push(t.toLowerCase());n++});
+  save();render();return n;
+}
+function nowT(){return new Date().toTimeString().slice(0,5)}
+function setStatus(id,s){S.people.forEach(function(p){if(p.id===id){p.s=(p.s===s?"":s);p.t=p.s?nowT():"";p.ts=Date.now();p.note=""}});save();render()}
+
+function render(){
+  var q=$("search").value.trim().toLowerCase();
+  var P=S.people,c={p:0,a:0,l:0};
+  P.forEach(function(p){if(p.s)c[p.s]++});
+  $("nP").textContent=c.p;$("nA").textContent=c.a;$("nL").textContent=c.l;
+  var t=P.length,done=c.p+c.a+c.l;
+  $("bP").style.width=t?c.p/t*100+"%":0;$("bL").style.width=t?c.l/t*100+"%":0;$("bA").style.width=t?c.a/t*100+"%":0;
+  $("pct").textContent=t?(done+" sur "+t+" pointés · taux de présence : "+Math.round((c.p+c.l)/t*100)+" %"):"";
+  var rows=P.filter(function(p){
+    if(q&&p.n.toLowerCase().indexOf(q)<0)return false;
+    if(filter==="u")return !p.s;if(filter==="a")return p.s==="a";if(filter==="l")return p.s==="l";return true;
+  }).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
+  var h="";
+  rows.forEach(function(p){
+    h+='<li class="s-'+(p.s||"")+'"><span class="name">'+esc(p.n)+(p.t&&p.s!=="a"?'<span class="t">'+p.t+'</span>':'')+'</span><div class="seg" role="group" aria-label="Statut de '+esc(p.n)+'">'+
+    '<button type="button" class="p" aria-pressed="'+(p.s==="p")+'" data-id="'+p.id+'" data-s="p">Présent</button>'+
+    '<button type="button" class="l" aria-pressed="'+(p.s==="l")+'" data-id="'+p.id+'" data-s="l">Retard</button>'+
+    '<button type="button" class="a" aria-pressed="'+(p.s==="a")+'" data-id="'+p.id+'" data-s="a">Absent</button></div>'+
+    '<button type="button" class="del noprint mgronly" data-del="'+p.id+'" aria-label="Retirer '+esc(p.n)+'">✕</button>'+reasonSel(p)+'</li>';
+  });
+  if(!h)h='<li class="empty" style="display:block">'+(t?"Aucun nom ne correspond.":"La liste est vide. Ajoutez un premier nom ci-dessus.")+'</li>';
+  $("list").innerHTML=h;renderStats();
+}
+
+function report(){
+  var P=S.people.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
+  var g=function(s){return P.filter(function(p){return p.s===s}).map(function(p){return "  - "+p.n+(p.t&&p.s!=="a"?" ("+p.t+")":"")+(p.note?" – "+p.note:"")}).join("\n")||"  (aucun)"};
+  var un=P.filter(function(p){return !p.s});
+  var parts=["Feuille de présence"+(S.session?" – "+S.session:""),"Date : "+(S.date||today()),"",
+    "Présents ("+P.filter(function(p){return p.s==="p"}).length+") :",g("p"),"",
+    "En retard ("+P.filter(function(p){return p.s==="l"}).length+") :",g("l"),"",
+    "Absents ("+P.filter(function(p){return p.s==="a"}).length+") :",g("a")];
+  if(un.length)parts.push("","Non pointés ("+un.length+") :",un.map(function(p){return "  - "+p.n}).join("\n"));
+  return parts.join("\n");
+}
+
+$("addBtn").onclick=function(){var v=$("newName").value;if(!v.trim()){$("newName").focus();return}
+  $("msg").textContent=addNames([v])?"":"Ce nom est déjà dans la liste.";$("newName").value="";$("newName").focus()};
+$("newName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}});
+$("bulkBtn").onclick=function(){var n=addNames($("bulk").value.split(/\n/));$("bulk").value="";$("msg").textContent=n+" nom(s) ajouté(s)."};
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s)setStatus(b.dataset.id,b.dataset.s);
+  else if(b.dataset.del){S.people=S.people.filter(function(p){return p.id!==b.dataset.del});save();render()}});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
+  [].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});render()});
+$("search").addEventListener("input",render);
+$("allP").onclick=function(){S.people.forEach(function(p){if(!p.s){p.s="p";p.t=nowT();p.ts=Date.now()}});save();render()};
+$("clearS").onclick=function(){S.people.forEach(function(p){p.s="";p.t="";p.ts=Date.now();p.note=""});save();render();$("msg").textContent="Pointage remis à zéro."};
+$("delAll").onclick=function(){if(this.dataset.arm){S.people=[];save();render();this.textContent="Supprimer toute la liste";delete this.dataset.arm;$("msg").textContent="Liste supprimée."}
+  else{this.dataset.arm=1;this.textContent="Confirmer la suppression";var b=this;setTimeout(function(){delete b.dataset.arm;b.textContent="Supprimer toute la liste"},4000)}};
+$("reportBtn").onclick=function(){var r=$("report");r.value=report();r.classList.remove("hide");$("copyRow").classList.remove("hide");r.focus();r.select()};
+$("copyBtn").onclick=function(){var r=$("report");r.select();var ok=false;
+  try{if(navigator.clipboard){navigator.clipboard.writeText(r.value);ok=true}}catch(e){}
+  if(!ok){try{ok=document.execCommand("copy")}catch(e){}}
+  $("msg").textContent=ok?"Rapport copié.":"Sélectionnez le texte et copiez-le manuellement."};
+$("session").addEventListener("input",function(){S.session=this.value;save()});
+$("date").addEventListener("change",function(){if(!this.value)return;save();S.date=this.value;applyDate();$("month").value=S.date.slice(0,7);save();render();poll()});
+$("month").addEventListener("change",renderStats);
+$("csvBtn").onclick=function(){var l=["Employé;Présent;Retard;Absent;Sans motif"];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u].join(";"))});
+  var t=$("report");t.value=l.join("\n");t.classList.remove("hide");$("copyRow").classList.remove("hide");t.select();$("msg").textContent="Bilan de "+$("month").value+" prêt : copiez-le puis collez-le dans Excel."};
+$("bkBtn").onclick=function(){var b=$("backup");b.value=JSON.stringify(S);b.select();$("msg2").textContent="Sauvegarde créée : copiez ce texte et gardez-le en lieu sûr."};
+$("rsBtn").onclick=function(){try{var d=JSON.parse($("backup").value);if(!d||!Array.isArray(d.people))throw 0;S=d;S.hist=S.hist||{};S.date=today();applyDate();save();
+  $("session").value=S.session||"Boutique BMS";$("date").value=S.date;$("month").value=S.date.slice(0,7);render();$("msg2").textContent="Données restaurées."}catch(e){$("msg2").textContent="Texte invalide : la restauration a échoué."}};
+
+load();S.hist=S.hist||{};if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
+$("session").value=S.session||"";$("date").value=S.date;render();cfgLoad();fillCfg();startSync(true);
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
