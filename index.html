@@ -89,6 +89,18 @@ th:first-child,td:first-child{text-align:left;font-weight:600}th{color:var(--mut
 select{padding:6px 10px}
 body.locked .mgronly{display:none!important}
 @media (max-width:480px){.counts{gap:6px}.count{padding:10px 8px}.seg button{padding:8px 9px}.ring{width:84px;height:84px}}
+label{display:flex;gap:6px;align-items:center}
+.dep{padding:6px 14px;min-height:34px;border-radius:30px;font-size:.88rem}
+body.locked.strict .seg,body.locked.strict .dep,body.locked.strict .why{display:none}
+.auto{background:var(--abs-bg);color:var(--abs-t);border-radius:20px;padding:2px 9px;font-size:.78rem;font-weight:600}.auto.lv{background:var(--late-bg);color:var(--late-t)}
+body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
+.bars{display:flex;gap:2px;align-items:flex-end;margin:12px 0}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bars .stack{height:90px;width:100%;display:flex;flex-direction:column-reverse;border-radius:3px;overflow:hidden;background:var(--line)}
+.bars small{font-size:.6rem;color:var(--muted)}
+.gal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ph{margin:0;text-align:center;font-size:.8rem}.ph img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
+.ptitle{display:none;margin:0 0 8px}
+@media print{body.pm main>*{display:none!important}body.pm #monthBoard{display:block!important}body.pm .ptitle{display:block}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.noprint,.hero:before,.hero:after{display:none!important}.board{box-shadow:none;backdrop-filter:none}}
 </style>
@@ -106,6 +118,19 @@ body.locked .mgronly{display:none!important}
 <header class="hero"><div class="logo"><img src="logo-bms.jpg" alt="Logo BMS" width="88" height="56"></div><div><h1>Présence du personnel</h1><p class="sub" id="today"></p></div><div class="clock" id="clock" aria-label="Heure"></div></header>
 
 <p class="msg" id="sync"></p>
+<div class="board noprint hide" id="punchBox">
+  <b>Pointer ma présence</b>
+  <div class="row" style="margin-top:8px"><select id="pName" class="grow" aria-label="Mon nom"></select><input type="password" id="pPin" inputmode="numeric" autocomplete="off" placeholder="Mon code personnel" aria-label="Mon code personnel" style="width:180px"></div>
+  <label style="margin-top:8px;font-size:.88rem"><input type="checkbox" id="pConsent"> J’accepte que mon heure, ma position (vérifiée, non conservée) et ma photo si elle est demandée soient enregistrées pour le suivi de présence.</label>
+  <div class="row" style="margin-top:8px"><button class="main" id="pIn" type="button">Arrivée</button><button id="pOut" type="button">Départ</button></div>
+  <input type="file" id="pPhoto" accept="image/*" capture="user" class="hide">
+  <p class="msg" id="pMsg">Si le gérant a activé la zone de travail, votre téléphone doit être sur place avec la localisation activée. Sans réseau, le pointage est gardé sur le téléphone puis envoyé automatiquement.</p>
+  <details><summary>Demander un congé</summary>
+    <div class="row" style="margin-top:8px"><label>Du <input type="date" id="lvFrom"></label><label>Au <input type="date" id="lvTo"></label><select id="lvType" aria-label="Type"><option>Congé</option><option>Maladie</option><option>Permission</option><option>Autre</option></select></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="lvWhy" class="grow" placeholder="Motif (facultatif)" aria-label="Motif"><button id="lvBtn" type="button">Envoyer la demande</button></div>
+    <div id="lvMine" class="msg"></div>
+  </details>
+</div>
 <div class="row noprint">
   <input type="text" id="session" class="grow" placeholder="Boutique ou équipe (ex. Boutique BMS)" aria-label="Boutique ou équipe">
   <input type="date" id="date" aria-label="Date">
@@ -114,7 +139,7 @@ body.locked .mgronly{display:none!important}
 <div class="board noprint mgronly">
   <form id="addForm" class="row" onsubmit="return false">
     <input type="text" id="newName" class="grow" placeholder="Nom de l’employé" aria-label="Nom de l’employé" autocomplete="off">
-    <button class="main" id="addBtn" type="button">Ajouter</button>
+    <select id="newSite" class="hide" aria-label="Site"></select><button class="main" id="addBtn" type="button">Ajouter</button>
   </form>
   <details>
     <summary>Ajouter tous les employés d’un coup</summary>
@@ -137,10 +162,10 @@ body.locked .mgronly{display:none!important}
 
 <div class="row noprint">
   <input type="text" id="search" class="grow" placeholder="Rechercher un nom" aria-label="Rechercher un nom">
-  <button id="allP" type="button">Tous présents</button>
-  <button id="clearS" type="button">Remettre à zéro</button>
+  <button id="allP" class="mgronly" type="button">Tous présents</button>
+  <button id="clearS" class="mgronly" type="button">Remettre à zéro</button>
 </div>
-<div class="tabs noprint" id="tabs">
+<div class="tabs noprint" id="tabs"><select id="siteFilter" class="hide" aria-label="Filtrer par site"></select>
   <button type="button" data-f="all" aria-pressed="true">Tous</button>
   <button type="button" data-f="u" aria-pressed="false">Non pointés</button>
   <button type="button" data-f="a" aria-pressed="false">Absents</button>
@@ -158,10 +183,31 @@ body.locked .mgronly{display:none!important}
   <textarea id="report" class="hide" readonly aria-label="Rapport de présence"></textarea>
   <div class="row hide" id="copyRow" style="margin-top:8px"><button id="copyBtn" type="button">Copier le rapport</button></div>
 </div>
-<div class="board">
-  <div class="row"><b class="grow">Bilan du mois</b><input type="month" id="month" aria-label="Mois"><button id="csvBtn" type="button" class="noprint">Exporter en CSV</button></div>
+<div class="board" id="monthBoard">
+  <h2 class="ptitle" id="ptitle"></h2>
+  <div class="row"><b class="grow">Bilan du mois</b><input type="month" id="month" aria-label="Mois"><button id="csvBtn" type="button" class="noprint">Copier le CSV</button><button id="dlBtn" type="button" class="noprint">Télécharger (Excel)</button><button id="prBtn" type="button" class="noprint">Imprimer / PDF</button></div>
+  <div class="bars" id="chart" aria-label="Graphique des présences du mois"></div>
   <div style="overflow-x:auto"><table id="stats"></table></div>
 </div>
+<details class="board noprint mgronly" id="payBox"><summary>Horaires, sites, paie et codes employés</summary>
+  <p class="msg">Réservé au gérant : définissez d’abord un code gérant puis déverrouillez-le (section « Espace gérant »).</p>
+  <div class="row"><label>Ouverture <input type="time" id="cfgStart"></label><label>Tolérance (min) <input type="number" id="cfgTol" min="0" style="width:80px"></label><label>Fermeture <input type="time" id="cfgEnd"></label></div>
+  <div class="row" style="margin-top:8px"><label><input type="checkbox" id="cfgStrict"> Pointage individuel obligatoire : les employés ne peuvent plus pointer à la place des autres</label></div>
+  <div class="row" style="margin-top:8px"><label>Jours travaillés <select id="cfgDays"><option value="1,2,3,4,5,6">Lun–Sam</option><option value="1,2,3,4,5">Lun–Ven</option><option value="0,1,2,3,4,5,6">7j/7</option></select></label><label>Heures normales/jour <input type="number" id="cfgHrs" min="1" max="16" style="width:70px"></label><label>Coef. heures sup <input type="number" id="cfgOtx" step="0.05" min="1" style="width:80px"></label></div>
+  <div class="row" style="margin-top:8px"><label><input type="checkbox" id="cfgSelfie"> Selfie obligatoire à l’arrivée</label></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="cfgHol" class="grow" placeholder="Jours fériés (AAAA-MM-JJ, séparés par des virgules)" aria-label="Jours fériés"><input type="text" id="cfgDev" placeholder="Nom de cet appareil" aria-label="Nom de cet appareil" style="width:170px"></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="cfgSites" class="grow" placeholder="Sites, séparés par des virgules (facultatif)" aria-label="Sites"><button class="main" id="cfgSave" type="button">Enregistrer</button></div>
+  <div class="row" style="margin-top:8px"><select id="geoSite" aria-label="Site à localiser"></select><label>Rayon <input type="number" id="geoR" value="100" min="20" style="width:80px"> m</label><button id="geoBtn" type="button">Définir la zone ici</button><button id="geoOff" type="button">Désactiver la zone</button></div>
+  <div style="overflow-x:auto"><table id="mgrTable"></table></div>
+  <p style="margin:14px 0 4px"><b>Demandes de congé</b></p><div id="lvMgr"></div>
+  <div class="row" style="margin-top:8px"><button id="photoBtn" type="button">Photos d’arrivée du jour</button><button id="logBtn" type="button">Journal des modifications</button></div>
+  <div id="photoGal" class="gal"></div>
+  <textarea id="logBox" class="hide" readonly style="margin-top:8px" aria-label="Journal des modifications"></textarea>
+  <div class="row" style="margin-top:12px"><input type="text" id="purgeTxt" class="grow" placeholder="Tapez SUPPRIMER pour tout effacer" aria-label="Confirmation de suppression"><button id="purgeBtn" type="button">Supprimer toutes les données</button></div>
+  <div class="row" style="margin-top:8px"><button id="rateSave" type="button">Enregistrer les taux</button><button id="pinAll" type="button">Créer les codes de tous</button><button id="pinCopy" type="button">Copier les codes</button></div>
+  <textarea id="pinList" class="hide" readonly style="margin-top:8px" aria-label="Codes des employés"></textarea>
+  <p class="msg" id="payMsg"></p>
+</details>
 <details class="board noprint mgronly"><summary>Envoi WhatsApp aux gérants</summary>
   <p class="msg">Numéros avec l’indicatif du pays, sans « + » ni espaces (ex. 221771234567). Plusieurs numéros : séparez-les par une virgule. Ils restent enregistrés sur cet appareil.</p>
   <div class="row"><input type="text" id="waNums" class="grow" inputmode="tel" placeholder="221771234567, 221781234567" aria-label="Numéros WhatsApp des gérants"><button id="waSave" type="button">Enregistrer</button></div>
@@ -173,6 +219,9 @@ body.locked .mgronly{display:none!important}
   <p class="msg" id="mgrMsg">Le code gérant empêche les employés d’ajouter ou de retirer des personnes.</p>
   <div class="row"><input type="password" id="mgrCode" class="grow" placeholder="Code gérant actuel" autocomplete="off" aria-label="Code gérant actuel"><button id="mgrUnlock" type="button">Déverrouiller</button></div>
   <div class="row" style="margin-top:8px"><input type="password" id="mgrNew" class="grow" placeholder="Nouveau code (vide = retirer le code)" autocomplete="off" aria-label="Nouveau code gérant"><button id="mgrSet" type="button">Enregistrer le code</button></div>
+</details>
+<details class="board noprint"><summary>Confidentialité et données personnelles</summary>
+  <p class="msg">Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée, et une photo d’arrivée est gardée 30 jours. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».</p>
 </details>
 <details class="board noprint" id="syncBox"><summary>Synchronisation entre appareils</summary>
   <p class="msg">Renseignez les 3 informations de votre base en ligne (voir le fichier LISEZMOI). Le code boutique sert de mot de passe : gardez-le secret.</p>
@@ -197,26 +246,27 @@ var S={session:"",date:"",people:[]};  // status: "" | p | a | l
 var filter="all";
 var $=function(i){return document.getElementById(i)};
 function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.people))S=d}}catch(e){}}
-function snap(){if(!S.date)return;S.hist=S.hist||{};var d={},k=0;S.people.forEach(function(p){if(p.s||p.ts){d[p.id]=[p.s||"",p.t||"",p.ts||0,p.note||""];k++}});if(k)S.hist[S.date]=d;else delete S.hist[S.date]}
-function applyDate(){S.people.forEach(function(p){var r=(S.hist[S.date]||{})[p.id];p.s=r?r[0]:"";p.t=r?r[1]:"";p.ts=r?(r[2]||0):0;p.note=r?(r[3]||""):""})}
+function snap(){if(!S.date)return;S.hist=S.hist||{};var d={},k=0;S.people.forEach(function(p){if(p.s||p.ts){d[p.id]=[p.s||"",p.t||"",p.ts||0,p.note||"",p.out||""];k++}});if(k)S.hist[S.date]=d;else delete S.hist[S.date]}
+function applyDate(){S.people.forEach(function(p){var r=(S.hist[S.date]||{})[p.id];p.s=r?r[0]:"";p.t=r?r[1]:"";p.ts=r?(r[2]||0):0;p.note=r?(r[3]||""):"";p.out=r?(r[4]||""):""})}
 function persist(){snap();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var CFG={url:"",key:"",shop:""},dirty={},syncing=false,tm=null,timer=null;
-function sigOf(){return JSON.stringify([S.session,S.people.map(function(p){return [p.id,p.n]})])}
-function save(){persist();if(!on())return;var g=sigOf();if(g!==S.sig){S.sig=g;S.sv=Date.now();dirty.staff=1;persist()}dirty["day:"+S.date]=1;clearTimeout(tm);tm=setTimeout(flush,1200)}
+function sigOf(){return JSON.stringify([S.session,S.sites||[],S.cfg||{},S.hol||[],S.people.map(function(p){return [p.id,p.n,p.site||"",p.start||"",p.end||"",(p.days||[]).join(""),!!p.arch,p.since||""]})])}
+function save(){persist();if(!on())return;var g=sigOf();if(g!==S.sig){S.sig=g;if(!document.body.classList.contains("locked")){S.sv=Date.now();dirty.staff=1}persist()}dirty["day:"+S.date]=1;clearTimeout(tm);tm=setTimeout(flush,1200)}
 function status(t){var e=$("sync");if(e)e.textContent=t}
 function cfgLoad(){try{var m=location.hash.match(/#cfg=(.+)$/);if(m){var z=JSON.parse(decodeURIComponent(escape(atob(m[1]))));localStorage.setItem("bms-cfg",JSON.stringify(z));history.replaceState(null,"",location.pathname)}}catch(e){}try{var c=JSON.parse(localStorage.getItem("bms-cfg"));if(c)CFG=c}catch(e){}var b=window.BMS_CONFIG||{};["url","key","shop"].forEach(function(k){if(!CFG[k]&&b[k])CFG[k]=b[k]})}
 function fillCfg(){$("cfgUrl").value=CFG.url||"";$("cfgKey").value=CFG.key||"";$("cfgShop").value=CFG.shop||""}
 function on(){return !!(CFG.url&&CFG.key&&CFG.shop&&CFG.shop.length>=12)}
-function api(fn,body){return fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text().then(function(t){return t?JSON.parse(t):null})})}
-function pull(all){return api("bms_get",{p_shop:CFG.shop,p_keys:all?null:["staff","day:"+S.date]})}
+function apiM(fn,body){return api(fn,body).then(function(r){if(r&&r.err)throw new Error(r.err);return r})}
+function api(fn,body){return fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t||r.status)});return r.text().then(function(t){return t?JSON.parse(t):null})})}
+function pull(all){return api("bms_get",{p_shop:CFG.shop,p_keys:all?null:["staff","leaves","day:"+S.date]})}
 function merge(rows){var ch=false;rows.forEach(function(r){
-  if(r.rk==="staff"){var v=r.rv||{};if((v.v||0)>(S.sv||0)){S.sv=v.v;S.session=v.session||"";S.people=(v.people||[]).map(function(x){return{id:x.id,n:x.n,s:"",t:"",ts:0}});S.sig=sigOf();ch=true}}
-  else if(r.rk.indexOf("day:")===0){var d=r.rk.slice(4),loc=S.hist[d]||{},rem=r.rv||{};Object.keys(rem).forEach(function(id){if(!loc[id]||(rem[id][2]||0)>(loc[id][2]||0)){loc[id]=rem[id];ch=true}});S.hist[d]=loc}});
+  if(r.rk==="staff"){var v=r.rv||{};if((v.v||0)>(S.sv||0)){S.sv=v.v;S.session=v.session||"";S.sites=v.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8,otx:1.25,selfie:false},v.cfg||{});S.hol=v.hol||[];S.people=(v.people||[]).map(function(x){return{id:x.id,n:x.n,site:x.site||"",start:x.start||"",end:x.end||"",days:x.days||[],arch:!!x.arch,since:x.since||"",s:"",t:"",ts:0,note:"",out:""}});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();S.sig=sigOf();ch=true}}
+  else if(r.rk==="leaves"){var nl=r.rv||[];if(JSON.stringify(nl)!==JSON.stringify(LEAVES)){LEAVES=nl;ch=true}}else if(r.rk.indexOf("day:")===0){var d=r.rk.slice(4),loc=S.hist[d]||{},rem=r.rv||{};Object.keys(rem).forEach(function(id){if(!loc[id]||(rem[id][2]||0)>(loc[id][2]||0)){loc[id]=rem[id];ch=true}});S.hist[d]=loc}});
   if(ch){applyDate();$("session").value=S.session||""}return ch}
 function flush(){if(!on()||syncing)return Promise.resolve();var ks=Object.keys(dirty);if(!ks.length)return Promise.resolve();syncing=true;dirty={};
-  return Promise.all(ks.map(function(k){var v=k==="staff"?{v:S.sv||Date.now(),session:S.session,people:S.people.map(function(p){return{id:p.id,n:p.n}})}:(S.hist[k.slice(4)]||{});return api("bms_put",{p_shop:CFG.shop,p_k:k,p_v:v,p_mgr:MGR||null})}))
-  .then(function(){status("Synchronisé à "+nowT())}).catch(function(){ks.forEach(function(k){dirty[k]=1});status("Hors ligne : sera synchronisé dès que possible")}).then(function(){syncing=false})}
-function poll(){if(!on()||document.hidden)return;persist();pull(false).then(function(rows){if(merge(rows||[])){persist();render()}return flush().then(checkMgr)}).catch(function(){status("Hors ligne : sera synchronisé dès que possible")})}
+  return Promise.all(ks.map(function(k){var v=k==="staff"?{v:S.sv||Date.now(),session:S.session,sites:S.sites||[],cfg:S.cfg||{},hol:S.hol||[],people:S.people.map(function(p){return{id:p.id,n:p.n,site:p.site||"",start:p.start||"",end:p.end||"",days:p.days||[],arch:!!p.arch,since:p.since||""}})}:(S.hist[k.slice(4)]||{});return apiM("bms_put",{p_shop:CFG.shop,p_k:k,p_v:v,p_mgr:MGR||null,p_dev:DEV})}))
+  .then(function(){status("Synchronisé à "+nowT())}).catch(function(er){ks.forEach(function(k){if(k==="staff"&&String(er&&er.message).indexOf("gerant")>-1)return;dirty[k]=1});status("Hors ligne : sera synchronisé dès que possible")}).then(function(){syncing=false})}
+function poll(){if(!on()||document.hidden)return;persist();flushQ();pull(false).then(function(rows){if(merge(rows||[])){persist();render()}return flush().then(checkMgr)}).catch(function(){status("Hors ligne : sera synchronisé dès que possible")})}
 function startSync(first){if(!on()){status("Mode local : les données restent sur cet appareil.");return}
   status("Connexion…");persist();
   pull(true).then(function(rows){rows=rows||[];var st=rows.filter(function(r){return r.rk==="staff"})[0];var ch=merge(rows);
@@ -234,20 +284,20 @@ function reasonSel(p){if(p.s!=="a"&&p.s!=="l")return "";
   return '<label class="why">Motif <select data-note="'+p.id+'"><option value="">À préciser</option>'+WHY.map(function(w){return '<option'+(p.note===w?' selected':'')+'>'+w+'</option>'}).join("")+'</select></label>'}
 $("list").addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.note;if(!id)return;
   S.people.forEach(function(p){if(p.id===id){p.note=e.target.value;p.ts=Date.now()}});save();render()});
-function applyLock(r){document.body.classList.toggle("locked",r==="bad");
-  $("mgrMsg").textContent=r==="none"?"Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.":r==="ok"?"Mode gérant actif sur cet appareil.":"Liste verrouillée : seul le gérant peut ajouter ou retirer des employés."}
+function applyLock(r){document.body.classList.toggle("locked",r==="bad"||r==="locked");if(r==="ok")loadRates();
+  $("mgrMsg").textContent=r==="locked"?"Trop d’essais : réessayez dans 15 minutes.":r==="none"?"Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.":r==="ok"?"Mode gérant actif sur cet appareil.":"Liste verrouillée : seul le gérant peut ajouter ou retirer des employés."}
 function checkMgr(){if(!on()){$("mgrMsg").textContent="Le code gérant nécessite la synchronisation (voir « Synchronisation entre appareils »).";return Promise.resolve()}
   return api("bms_check",{p_shop:CFG.shop,p_mgr:MGR}).then(applyLock).catch(function(){})}
 $("mgrUnlock").onclick=function(){MGR=$("mgrCode").value;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";
   checkMgr().then(function(){if(document.body.classList.contains("locked"))$("mgrMsg").textContent="Code incorrect."})};
 $("mgrSet").onclick=function(){if(!on()){checkMgr();return}var old=$("mgrCode").value||MGR,nw=$("mgrNew").value;
-  api("bms_mgr",{p_shop:CFG.shop,p_old:old,p_new:nw}).then(function(){MGR=nw;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";$("mgrNew").value="";return checkMgr()})
+  apiM("bms_mgr",{p_shop:CFG.shop,p_old:old,p_new:nw}).then(function(){MGR=nw;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";$("mgrNew").value="";return checkMgr()})
   .catch(function(){$("mgrMsg").textContent="Échec : saisissez d’abord le code gérant actuel dans le premier champ (4 caractères minimum pour le nouveau)."})};
 function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
 function ini(n){var w=n.trim().split(/\s+/);return ((w[0]||"")[0]||"").toUpperCase()+((w[1]||"")[0]||"").toUpperCase()}
 function tick(){var d=new Date();$("clock").textContent=d.toTimeString().slice(0,5);$("today").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
 tick();setInterval(tick,30000);
-function connected(){var b=$("syncBox");if(b)b.open=false;$("cfgState").textContent="Cet appareil est connecté : vous n’aurez plus à saisir ces informations.";try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+function connected(){flushQ();var b=$("syncBox");if(b)b.open=false;$("cfgState").textContent="Cet appareil est connecté : vous n’aurez plus à saisir ces informations.";try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 $("cfgLinkBtn").onclick=function(){var l=location.origin+location.pathname+"#cfg="+btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))),i=$("cfgLink");i.value=l;i.classList.remove("hide");i.select();
   try{navigator.clipboard.writeText(l);$("cfgState").textContent="Lien copié. Ouvrez-le une seule fois sur l’autre appareil : il se connecte seul. Gardez-le privé."}catch(e){$("cfgState").textContent="Copiez le lien affiché et ouvrez-le sur l’autre appareil."}};
 var WA=[];try{WA=JSON.parse(localStorage.getItem("bms-wa")||"[]")}catch(e){}
@@ -260,58 +310,61 @@ function waSend(txt){var q="?text="+encodeURIComponent(txt),b=$("waBtns");b.inne
   WA.forEach(function(n){var a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+n+q;a.textContent="Envoyer à +"+n;b.appendChild(a)});
   $("waMsg").textContent="Touchez chaque gérant pour envoyer le message."}
 $("waDay").onclick=function(){waSend(report())};
-$("waMonth").onclick=function(){var l=["Bilan "+$("month").value+" – "+(S.session||"BMS"),"Employé;Présent;Retard;Absent;Sans motif"];
-  stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u].join(";"))});waSend(l.join("\n"))};
-function stats(){var m=$("month").value,rows=S.people.map(function(p){return{n:p.n,p:0,l:0,a:0,u:0}}),idx={};S.people.forEach(function(p,i){idx[p.id]=i});
-  Object.keys(S.hist).forEach(function(d){if(d.indexOf(m)!==0)return;var day=S.hist[d];Object.keys(day).forEach(function(id){var i=idx[id];if(i!==undefined&&day[id][0]){rows[i][day[id][0]]++;if(day[id][0]==="a"&&(!day[id][3]||day[id][3]==="Sans motif"))rows[i].u++}})});
-  return rows.sort(function(a,b){return a.n.localeCompare(b.n,"fr")})}
-function renderStats(){var r=stats(),h="<tr><th>Employé</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Sans motif</th></tr>";
-  r.forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+x.p+"</td><td>"+x.l+"</td><td>"+x.a+"</td><td>"+x.u+"</td></tr>"});
-  $("stats").innerHTML=r.length?h:"<tr><td>Aucun employé pour le moment.</td></tr>"}
+$("waMonth").onclick=function(){var l=["Bilan "+$("month").value+" – "+(S.session||"BMS"),"Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];
+  stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});waSend(l.join("\n"))};
+function stats(){var L=S.people.filter(inSite),m=$("month").value,rows=L.map(function(p){return{id:p.id,n:p.n,p:0,l:0,a:0,u:0,h:0,o:0,cg:0,arch:!!p.arch}}),idx={};L.forEach(function(p,i){idx[p.id]=i});
+  Object.keys(S.hist).forEach(function(d){if(d.indexOf(m)!==0)return;var day=S.hist[d];Object.keys(day).forEach(function(id){var i=idx[id];if(i!==undefined&&day[id][0]){rows[i][day[id][0]]++;if(day[id][0]==="a"&&(!day[id][3]||day[id][3]==="Sans motif"))rows[i].u++;var e=day[id];if(e[1]&&e[4]&&e[0]!=="a"){var dh=mins(e[4])-mins(e[1]);if(dh>0){var hh=dh/60;rows[i].h+=hh;rows[i].o+=Math.max(0,hh-(S.cfg.hrs||8))}}}})});
+  var y=+m.slice(0,4),mo=+m.slice(5,7)-1,last=new Date(y,mo+1,0).getDate(),t0=today();
+  for(var dd=1;dd<=last;dd++){var ds=m+"-"+pad(dd);if(ds>t0)break;var dayD=S.hist[ds]||{};
+    L.forEach(function(p,i){var en=dayD[p.id];if(en&&en[0])return;if(autoAbs(p,ds)){rows[i].a++;rows[i].u++}else if(onLeave(p,ds)&&workday(p,ds)&&ds>=(S.cfg.autoFrom||"9999"))rows[i].cg++})}
+  return rows.filter(function(r){return !r.arch||r.p+r.l+r.a+r.cg>0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")})}
+function renderStats(){var r=stats(),h="<tr><th>Employé</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Sans motif</th><th>Congés</th><th>Heures</th><th>H. sup</th>"+(HAVE()?"<th>Montant</th>":"")+"</tr>";
+  r.forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+x.p+"</td><td>"+x.l+"</td><td>"+x.a+"</td><td>"+x.u+"</td><td>"+x.cg+"</td><td>"+x.h.toFixed(1)+"</td><td>"+x.o.toFixed(1)+"</td>"+(HAVE()?"<td>"+pay(x).toLocaleString("fr-FR")+"</td>":"")+"</tr>"});
+  $("stats").innerHTML=r.length?h:"<tr><td>Aucun employé pour le moment.</td></tr>";renderChart()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 function addNames(names){
   var have=S.people.map(function(p){return p.n.toLowerCase()});var n=0;
-  names.forEach(function(raw){var t=raw.trim().replace(/\s+/g," ");if(!t||have.indexOf(t.toLowerCase())>-1)return;S.people.push({id:uid(),n:t,s:""});have.push(t.toLowerCase());n++});
+  names.forEach(function(raw){var t=raw.trim().replace(/\s+/g," ");if(!t||have.indexOf(t.toLowerCase())>-1)return;S.people.push({id:uid(),n:t,s:"",since:today(),site:($("newSite")||{}).value||""});have.push(t.toLowerCase());n++});
   save();render();return n;
 }
 function nowT(){return new Date().toTimeString().slice(0,5)}
-function setStatus(id,s){S.people.forEach(function(p){if(p.id===id){p.s=(p.s===s?"":s);p.t=p.s?nowT():"";p.ts=Date.now();p.note=""}});save();render()}
+function setStatus(id,s){S.people.forEach(function(p){if(p.id===id){p.s=(p.s===s?"":s);p.t=p.s?nowT():"";p.ts=Date.now();p.note="";p.out=""}});save();render()}
 
 function render(){
   var q=$("search").value.trim().toLowerCase();
-  var P=S.people,c={p:0,a:0,l:0};
-  P.forEach(function(p){if(p.s)c[p.s]++});
+  var P=S.people.filter(inSite).filter(function(p){return !p.arch}),c={p:0,a:0,l:0};
+  P.forEach(function(p){if(p.s)c[p.s]++;else if(autoAbs(p,S.date))c.a++});
   $("nP").textContent=c.p;$("nA").textContent=c.a;$("nL").textContent=c.l;
   var t=P.length,done=c.p+c.a+c.l;
   $("bP").style.width=t?c.p/t*100+"%":0;$("bL").style.width=t?c.l/t*100+"%":0;$("bA").style.width=t?c.a/t*100+"%":0;
   var rate=t?Math.round((c.p+c.l)/t*100):0;$("ring").style.setProperty("--p",rate);$("ringTxt").textContent=rate+"%";$("ringSub").textContent=t?(done+" sur "+t+" pointés"):"Aucun employé";$("pct").textContent=t&&done<t?(t-done)+" employé(s) restent à pointer.":"";
   var rows=P.filter(function(p){
     if(q&&p.n.toLowerCase().indexOf(q)<0)return false;
-    if(filter==="u")return !p.s;if(filter==="a")return p.s==="a";if(filter==="l")return p.s==="l";return true;
+    if(filter==="u")return !p.s;if(filter==="a")return p.s==="a"||(!p.s&&autoAbs(p,S.date));if(filter==="l")return p.s==="l";return true;
   }).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
   var h="";
   rows.forEach(function(p){
-    h+='<li class="s-'+(p.s||"")+'"><span class="av" style="--h:'+hue(p.n)+'">'+ini(p.n)+'</span><span class="name">'+esc(p.n)+(p.t&&p.s!=="a"?'<span class="t">'+p.t+'</span>':'')+'</span><div class="seg" role="group" aria-label="Statut de '+esc(p.n)+'">'+
+    h+='<li class="s-'+(p.s||"")+'"><span class="av" style="--h:'+hue(p.n)+'">'+ini(p.n)+'</span><span class="name">'+esc(p.n)+(p.t&&p.s!=="a"?'<span class="t">'+p.t+(p.out?" → "+p.out:"")+'</span>':'')+'</span>'+autoChips(p)+'<div class="seg" role="group" aria-label="Statut de '+esc(p.n)+'">'+
     '<button type="button" class="p" aria-pressed="'+(p.s==="p")+'" data-id="'+p.id+'" data-s="p">Présent</button>'+
     '<button type="button" class="l" aria-pressed="'+(p.s==="l")+'" data-id="'+p.id+'" data-s="l">Retard</button>'+
     '<button type="button" class="a" aria-pressed="'+(p.s==="a")+'" data-id="'+p.id+'" data-s="a">Absent</button></div>'+
-    '<button type="button" class="del noprint mgronly" data-del="'+p.id+'" aria-label="Retirer '+esc(p.n)+'">✕</button>'+reasonSel(p)+'</li>';
+    '<button type="button" class="del noprint mgronly" data-del="'+p.id+'" aria-label="Retirer '+esc(p.n)+'">✕</button>'+reasonSel(p)+depBtn(p)+'</li>';
   });
   if(!h)h='<li class="empty" style="display:block">'+(t?"Aucun nom ne correspond.":"La liste est vide. Ajoutez un premier nom ci-dessus.")+'</li>';
-  $("list").innerHTML=h;renderStats();
+  $("list").innerHTML=h;renderStats();renderExtra();renderMgr();
 }
 
 function report(){
-  var P=S.people.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
-  var g=function(s){return P.filter(function(p){return p.s===s}).map(function(p){return "  - "+p.n+(p.t&&p.s!=="a"?" ("+p.t+")":"")+(p.note?" – "+p.note:"")}).join("\n")||"  (aucun)"};
-  var un=P.filter(function(p){return !p.s});
+  var P=S.people.filter(function(p){return !p.arch}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
+  var g=function(s){return P.filter(function(p){return p.s===s||(s==="a"&&!p.s&&autoAbs(p,S.date))}).map(function(p){return "  - "+p.n+(p.t&&p.s!=="a"?" ("+p.t+(p.out?" → "+p.out:"")+")":"")+(p.note?" – "+p.note:"")}).join("\n")||"  (aucun)"};
+  var un=P.filter(function(p){return !p.s&&!autoAbs(p,S.date)});
   var parts=["Feuille de présence"+(S.session?" – "+S.session:""),"Date : "+(S.date||today()),"",
     "Présents ("+P.filter(function(p){return p.s==="p"}).length+") :",g("p"),"",
     "En retard ("+P.filter(function(p){return p.s==="l"}).length+") :",g("l"),"",
-    "Absents ("+P.filter(function(p){return p.s==="a"}).length+") :",g("a")];
+    "Absents ("+P.filter(function(p){return p.s==="a"||(!p.s&&autoAbs(p,S.date))}).length+") :",g("a")];
   if(un.length)parts.push("","Non pointés ("+un.length+") :",un.map(function(p){return "  - "+p.n}).join("\n"));
   return parts.join("\n");
 }
@@ -327,7 +380,7 @@ $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");
   [].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});render()});
 $("search").addEventListener("input",render);
 $("allP").onclick=function(){S.people.forEach(function(p){if(!p.s){p.s="p";p.t=nowT();p.ts=Date.now()}});save();render()};
-$("clearS").onclick=function(){S.people.forEach(function(p){p.s="";p.t="";p.ts=Date.now();p.note=""});save();render();$("msg").textContent="Pointage remis à zéro."};
+$("clearS").onclick=function(){S.people.forEach(function(p){p.s="";p.t="";p.ts=Date.now();p.note="";p.out=""});save();render();$("msg").textContent="Pointage remis à zéro."};
 $("delAll").onclick=function(){if(this.dataset.arm){S.people=[];save();render();this.textContent="Supprimer toute la liste";delete this.dataset.arm;$("msg").textContent="Liste supprimée."}
   else{this.dataset.arm=1;this.textContent="Confirmer la suppression";var b=this;setTimeout(function(){delete b.dataset.arm;b.textContent="Supprimer toute la liste"},4000)}};
 $("reportBtn").onclick=function(){var r=$("report");r.value=report();r.classList.remove("hide");$("copyRow").classList.remove("hide");r.focus();r.select()};
@@ -338,13 +391,137 @@ $("copyBtn").onclick=function(){var r=$("report");r.select();var ok=false;
 $("session").addEventListener("input",function(){S.session=this.value;save()});
 $("date").addEventListener("change",function(){if(!this.value)return;save();S.date=this.value;applyDate();$("month").value=S.date.slice(0,7);save();render();poll()});
 $("month").addEventListener("change",renderStats);
-$("csvBtn").onclick=function(){var l=["Employé;Présent;Retard;Absent;Sans motif"];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u].join(";"))});
+$("csvBtn").onclick=function(){var l=["Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});
   var t=$("report");t.value=l.join("\n");t.classList.remove("hide");$("copyRow").classList.remove("hide");t.select();$("msg").textContent="Bilan de "+$("month").value+" prêt : copiez-le puis collez-le dans Excel."};
 $("bkBtn").onclick=function(){var b=$("backup");b.value=JSON.stringify(S);b.select();$("msg2").textContent="Sauvegarde créée : copiez ce texte et gardez-le en lieu sûr."};
 $("rsBtn").onclick=function(){try{var d=JSON.parse($("backup").value);if(!d||!Array.isArray(d.people))throw 0;S=d;S.hist=S.hist||{};S.date=today();applyDate();save();
   $("session").value=S.session||"Boutique BMS";$("date").value=S.date;$("month").value=S.date.slice(0,7);render();$("msg2").textContent="Données restaurées."}catch(e){$("msg2").textContent="Texte invalide : la restauration a échoué."}};
 
-load();S.hist=S.hist||{};if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
+var RATES={},PINS={},siteF="",lastP="";
+function HAVE(){return Object.keys(RATES).length>0}
+function mins(t){var a=String(t).split(":");return (+a[0])*60+(+a[1])}
+function inSite(p){return !siteF||(p.site||"")===siteF}
+function depBtn(p){return (p.s==="p"||p.s==="l")&&!p.out?'<button type="button" class="dep noprint" data-out="'+p.id+'">Départ</button>':""}
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.out)return;
+  S.people.forEach(function(p){if(p.id===b.dataset.out){p.out=nowT();p.ts=Date.now()}});save();render()});
+function opts(arr,sel,first){return (first?'<option value="">'+first+'</option>':"")+arr.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>'}).join("")}
+function renderExtra(){var has=S.sites.length>0,ns=$("newSite"),sf=$("siteFilter");ns.classList.toggle("hide",!has);sf.classList.toggle("hide",!has);
+  if(has){var a=ns.value;ns.innerHTML=opts(S.sites,a,"Site");sf.innerHTML=opts(S.sites,siteF,"Tous les sites")}else siteF="";
+  var h='<option value="">Mon nom…</option>'+S.people.filter(function(p){return !p.arch}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")}).map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join("");
+  if(h!==lastP){var pn=$("pName"),cur=pn.value;pn.innerHTML=h;pn.value=cur;lastP=h}
+  $("punchBox").classList.toggle("hide",!on());
+  document.body.classList.toggle("strict",!!(S.cfg&&S.cfg.strict));document.body.classList.toggle("pastlock",document.body.classList.contains("locked")&&S.date!==today());renderLeaves()}
+$("siteFilter").onchange=function(){siteF=this.value;render()};
+function getPos(){return new Promise(function(res){if(!navigator.geolocation)return res(null);
+  navigator.geolocation.getCurrentPosition(function(p){res({lat:p.coords.latitude,lng:p.coords.longitude})},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:20000})})}
+
+$("mgrTable").addEventListener("change",function(e){var t=e.target;if(t.dataset.site!==undefined){S.people.forEach(function(p){if(p.id===t.dataset.site)p.site=t.value});save();render()}});
+$("mgrTable").addEventListener("input",function(e){var t=e.target;if(t.dataset.rate!==undefined)RATES[t.dataset.rate]=+t.value||0});
+$("mgrTable").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.pin)genPins([b.dataset.pin])});
+function rnd6(){var a=new Uint32Array(1);crypto.getRandomValues(a);return String(100000+a[0]%900000)}
+function genPins(ids){var m={};ids.forEach(function(id){m[id]=rnd6()});
+  apiM("bms_setpins",{p_shop:CFG.shop,p_mgr:MGR,p_pins:m}).then(function(){Object.assign(PINS,m);renderMgr(true);$("payMsg").textContent="Codes créés : notez-les maintenant, ils ne pourront plus être affichés."})
+  .catch(function(){$("payMsg").textContent="Échec : déverrouillez d’abord l’espace gérant (code gérant obligatoire)."})}
+$("pinAll").onclick=function(){genPins(S.people.map(function(p){return p.id}))};
+$("pinCopy").onclick=function(){var t=S.people.filter(function(p){return PINS[p.id]}).map(function(p){return p.n+" : "+PINS[p.id]}).join("\n"),a=$("pinList");a.value=t;a.classList.remove("hide");a.select();try{navigator.clipboard.writeText(t)}catch(e){}};
+
+function setGeo(on_){var m=$("payMsg");m.textContent="Localisation en cours…";
+  getPos().then(function(pos){if(!pos&&on_){m.textContent="Localisation refusée : autorisez-la dans le navigateur.";return}
+    var r=on_?(parseInt($("geoR").value,10)||100):0;
+    return apiM("bms_setgeo",{p_shop:CFG.shop,p_mgr:MGR,p_site:$("geoSite").value||"_",p_lat:pos?pos.lat:0,p_lng:pos?pos.lng:0,p_r:r}).then(function(){m.textContent=on_?"Zone enregistrée (rayon "+r+" m) : les pointages hors zone seront refusés.":"Zone désactivée pour ce site."})})
+  .catch(function(){m.textContent="Échec : code gérant requis."})}
+$("geoBtn").onclick=function(){setGeo(true)};$("geoOff").onclick=function(){setGeo(false)};
+var DEV="";try{DEV=localStorage.getItem("bms-dev")||""}catch(e){}if(!DEV){DEV="Appareil "+Math.random().toString(36).slice(2,6);try{localStorage.setItem("bms-dev",DEV)}catch(e){}}
+var LEAVES=[],FICHES={},pendingPhoto="",Q=[];try{Q=JSON.parse(localStorage.getItem("bms-q")||"[]")}catch(e){}
+function pad(n){return String(n).padStart(2,"0")}
+function workday(p,day){var wd=new Date(day+"T12:00:00").getDay(),dd=(p.days&&p.days.length)?p.days:(S.cfg.days||[1,2,3,4,5,6]);return dd.indexOf(wd)>-1&&(S.hol||[]).indexOf(day)<0}
+function onLeave(p,day){return LEAVES.some(function(l){return l.e===p.id&&l.st==="ok"&&l.from<=day&&day<=l.to})}
+function pastDay(p,day){var t=today();if(day<t)return true;if(day>t)return false;return nowT()>(p.end||S.cfg.end||"17:00")}
+function autoAbs(p,day){return !p.arch&&day>=(S.cfg.autoFrom||"9999")&&(!p.since||day>=p.since)&&workday(p,day)&&!onLeave(p,day)&&pastDay(p,day)}
+function autoChips(p){if(p.s)return "";if(autoAbs(p,S.date))return '<span class="auto">Absent (non pointé)</span>';if(onLeave(p,S.date)&&workday(p,S.date))return '<span class="auto lv">En congé</span>';return ""}
+function pay(x){var r=RATES[x.id]||0;return Math.round((x.h-x.o)*r+x.o*r*(S.cfg.otx||1.25))}
+function renderChart(){var m=$("month").value;if(!m)return;var last=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),L=S.people.filter(inSite),act=L.filter(function(x){return !x.arch}),tot=Math.max(1,act.length),t0=today(),h="";
+  for(var d=1;d<=last;d++){var ds=m+"-"+pad(d),day=S.hist[ds]||{},p=0,l=0,a=0;
+    act.forEach(function(x){var e=day[x.id];if(e&&e[0]==="p")p++;else if(e&&e[0]==="l")l++;else if(e&&e[0]==="a")a++;else if(ds<=t0&&autoAbs(x,ds))a++});
+    h+='<div class="col" title="'+ds+' : '+p+' présents, '+l+' retards, '+a+' absents"><div class="stack"><i style="display:block;height:'+(p/tot*100)+'%;background:var(--pres)"></i><i style="display:block;height:'+(l/tot*100)+'%;background:var(--late)"></i><i style="display:block;height:'+(a/tot*100)+'%;background:var(--abs)"></i></div><small>'+d+'</small></div>'}
+  $("chart").innerHTML=h}
+function csvAll(){var l=["Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});return l.join("\n")}
+$("dlBtn").onclick=function(){var b=new Blob(["\ufeff"+csvAll()],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="presence-"+$("month").value+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)};
+$("prBtn").onclick=function(){document.body.classList.add("pm");$("ptitle").textContent="Bilan "+$("month").value+" – "+(S.session||"BMS");window.print();setTimeout(function(){document.body.classList.remove("pm")},800)};
+function qsave(){try{localStorage.setItem("bms-q",JSON.stringify(Q))}catch(e){}}
+function pErr(r){var c=(r&&r.err)||r;
+  if(c==="pin")return "Code personnel incorrect.";if(c==="locked")return "Trop d’essais : réessayez dans 15 minutes.";
+  if(c==="pos")return "Activez la localisation du téléphone pour pointer.";
+  if(c==="zone")return "Vous êtes trop loin du lieu de travail"+(r.d?" ("+r.d+" m)":"")+".";
+  if(c==="noin")return "Aucune arrivée enregistrée aujourd’hui.";return "Pointage impossible."}
+function flushQ(){if(!Q.length||!on())return;api("bms_punch",Q[0]).then(function(r){Q.shift();qsave();$("pMsg").textContent=r&&r.err?"Un pointage hors ligne a été refusé : "+pErr(r):"Pointage hors ligne envoyé.";poll();flushQ()}).catch(function(e){if(!(e instanceof TypeError)){Q.shift();qsave()}})}
+window.addEventListener("online",flushQ);
+function readPhoto(f){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=function(){res("")};im.src=fr.result};fr.onerror=function(){res("")};fr.readAsDataURL(f)})}
+$("pPhoto").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;readPhoto(f).then(function(d){pendingPhoto=d;punch("in")})};
+try{$("pConsent").checked=localStorage.getItem("bms-consent")==="1"}catch(e){}
+$("pConsent").onchange=function(){try{localStorage.setItem("bms-consent",this.checked?"1":"0")}catch(e){}};
+function punch(kind){var id=$("pName").value,pin=$("pPin").value,m=$("pMsg");
+  if(!$("pConsent").checked){m.textContent="Cochez d’abord l’autorisation ci-dessus.";return}
+  if(!id||!pin){m.textContent="Choisissez votre nom et saisissez votre code.";return}
+  if(kind==="in"&&S.cfg.selfie&&!pendingPhoto){m.textContent="Prenez un selfie pour valider l’arrivée.";$("pPhoto").click();return}
+  var pr=S.people.filter(function(p){return p.id===id})[0]||{};m.textContent="Pointage en cours…";
+  getPos().then(function(pos){var body={p_shop:CFG.shop,p_emp:id,p_pin:pin,p_kind:kind,p_lat:pos?pos.lat:null,p_lng:pos?pos.lng:null,p_site:pr.site||"_",p_photo:kind==="in"&&pendingPhoto?pendingPhoto:null};
+    return api("bms_punch",body).catch(function(e){if(e instanceof TypeError){body.p_at=Date.now();Q.push(body);qsave();return {queued:true}}throw e})})
+  .then(function(r){pendingPhoto="";$("pPin").value="";
+    if(r.queued){m.textContent="Pas de réseau : pointage gardé sur le téléphone, il sera envoyé dès le retour de la connexion.";return}
+    if(r.err){m.textContent=pErr(r);return}
+    m.textContent=kind==="in"?(r.dup?"Arrivée déjà enregistrée à "+r.time+".":(r.status==="l"?"Arrivée enregistrée à "+r.time+" (en retard).":"Arrivée enregistrée à "+r.time+". Bonne journée !")):"Départ enregistré à "+r.time+". À demain !";poll()})
+  .catch(function(e){m.textContent=pErr(e)})}
+$("pIn").onclick=function(){punch("in")};$("pOut").onclick=function(){punch("out")};
+function lvLabel(l){var p=S.people.filter(function(x){return x.id===l.e})[0]||{n:l.e};return{n:p.n,t:l.from+" → "+l.to+" · "+l.type+(l.reason?" ("+l.reason+")":"")}}
+function renderLeaves(){var id=$("pName").value;
+  $("lvMine").innerHTML=id?LEAVES.filter(function(l){return l.e===id}).slice(-5).map(function(l){return "• "+esc(lvLabel(l).t)+" — "+({pending:"en attente",ok:"accepté",no:"refusé"}[l.st]||l.st)}).join("<br>"):"";
+  var pend=LEAVES.filter(function(l){return l.st==="pending"});
+  $("lvMgr").innerHTML=pend.length?pend.map(function(l){var x=lvLabel(l);return '<div class="row" style="margin:6px 0"><span class="grow"><b>'+esc(x.n)+'</b> : '+esc(x.t)+'</span><button type="button" data-lv="'+l.id+'" data-d="ok">Accepter</button><button type="button" data-lv="'+l.id+'" data-d="no">Refuser</button></div>'}).join(""):'<p class="msg">Aucune demande en attente.</p>'}
+$("pName").addEventListener("change",renderLeaves);
+$("lvMgr").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.lv)return;
+  apiM("bms_leave_set",{p_shop:CFG.shop,p_mgr:MGR,p_id:b.dataset.lv,p_st:b.dataset.d}).then(function(){LEAVES.forEach(function(l){if(l.id===b.dataset.lv)l.st=b.dataset.d});render()}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})});
+$("lvBtn").onclick=function(){var id=$("pName").value,pin=$("pPin").value,m=$("pMsg");
+  if(!id||!pin||!$("lvFrom").value||!$("lvTo").value){m.textContent="Choisissez votre nom, saisissez votre code et les deux dates.";return}
+  apiM("bms_leave_req",{p_shop:CFG.shop,p_emp:id,p_pin:pin,p_from:$("lvFrom").value,p_to:$("lvTo").value,p_type:$("lvType").value,p_reason:$("lvWhy").value})
+  .then(function(){$("pPin").value="";m.textContent="Demande envoyée : le gérant doit l’accepter.";poll()})
+  .catch(function(e){m.textContent=e.message==="pin"?"Code personnel incorrect.":e.message==="locked"?"Trop d’essais : réessayez plus tard.":e.message==="dates"?"Dates invalides.":"Demande impossible."})};
+function loadRates(){if(!on()||!MGR)return;
+  apiM("bms_getrates",{p_shop:CFG.shop,p_mgr:MGR}).then(function(x){RATES=x||{};return apiM("bms_privget",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches"})}).then(function(f){FICHES=f||{};renderStats();renderMgr(true)}).catch(function(){})}
+var DAYS={"":"Par défaut","1,2,3,4,5":"Lun–Ven","1,2,3,4,5,6":"Lun–Sam","0,1,2,3,4,5,6":"7j/7"};
+function renderMgr(force){var pb=$("payBox");if(!force&&pb.contains(document.activeElement)&&document.activeElement!==document.body)return;
+  var c=S.cfg;$("cfgStart").value=c.start;$("cfgTol").value=c.tol;$("cfgEnd").value=c.end;$("cfgStrict").checked=!!c.strict;$("cfgSelfie").checked=!!c.selfie;
+  $("cfgSites").value=S.sites.join(", ");$("cfgHrs").value=c.hrs||8;$("cfgOtx").value=c.otx||1.25;$("cfgDays").value=(c.days||[1,2,3,4,5,6]).join(",");$("cfgHol").value=(S.hol||[]).join(", ");$("cfgDev").value=DEV;
+  $("geoSite").innerHTML='<option value="">Site unique</option>'+S.sites.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");
+  var h="<tr><th>Employé</th><th>Site</th><th>Poste</th><th>Téléphone</th><th>Taux/h</th><th>Début</th><th>Fin</th><th>Jours</th><th>Code</th><th></th></tr>";
+  S.people.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")}).forEach(function(p){var f=FICHES[p.id]||{},dk=(p.days||[]).join(",");
+    h+="<tr><td>"+esc(p.n)+(p.arch?" (archivé)":"")+"</td><td>"+(S.sites.length?'<select data-site="'+p.id+'">'+opts(S.sites,p.site||"","—")+'</select>':"—")+'</td>'
+    +'<td><input type="text" data-job="'+p.id+'" value="'+esc(f.job||"")+'" style="width:110px"></td><td><input type="text" inputmode="tel" data-tel="'+p.id+'" value="'+esc(f.tel||"")+'" style="width:120px"></td>'
+    +'<td><input type="number" min="0" data-rate="'+p.id+'" value="'+(RATES[p.id]||"")+'" style="width:80px"></td>'
+    +'<td><input type="time" data-start="'+p.id+'" value="'+(p.start||"")+'"></td><td><input type="time" data-end="'+p.id+'" value="'+(p.end||"")+'"></td>'
+    +'<td><select data-days="'+p.id+'">'+Object.keys(DAYS).map(function(k){return '<option value="'+k+'"'+(k===dk?' selected':'')+'>'+DAYS[k]+'</option>'}).join("")+'</select></td>'
+    +'<td>'+(PINS[p.id]||"")+' <button type="button" data-pin="'+p.id+'">Nouveau</button></td><td><button type="button" data-arch="'+p.id+'">'+(p.arch?"Réactiver":"Archiver")+'</button></td></tr>'});
+  $("mgrTable").innerHTML=h}
+$("mgrTable").addEventListener("change",function(e){var t=e.target,id=t.dataset.start||t.dataset.end||t.dataset.days;if(!id)return;
+  S.people.forEach(function(p){if(p.id!==id)return;if(t.dataset.start)p.start=t.value;if(t.dataset.end)p.end=t.value;if(t.dataset.days!==undefined)p.days=t.value?t.value.split(",").map(Number):[]});save();render()});
+$("mgrTable").addEventListener("input",function(e){var t=e.target,id=t.dataset.job||t.dataset.tel;if(!id)return;FICHES[id]=FICHES[id]||{};if(t.dataset.job)FICHES[id].job=t.value;else FICHES[id].tel=t.value});
+$("mgrTable").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.arch)return;S.people.forEach(function(p){if(p.id===b.dataset.arch)p.arch=!p.arch});save();render();renderMgr(true)});
+$("rateSave").onclick=function(){apiM("bms_setrates",{p_shop:CFG.shop,p_mgr:MGR,p_v:RATES}).then(function(){return apiM("bms_privset",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches",p_v:FICHES})}).then(function(){$("payMsg").textContent="Taux et fiches enregistrés.";renderStats()}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
+$("cfgSave").onclick=function(){var c=S.cfg;c.start=$("cfgStart").value||"08:00";c.tol=Math.max(0,parseInt($("cfgTol").value,10)||0);c.end=$("cfgEnd").value||"17:00";c.strict=$("cfgStrict").checked;c.selfie=$("cfgSelfie").checked;
+  c.hrs=Math.max(1,+$("cfgHrs").value||8);c.otx=Math.max(1,+$("cfgOtx").value||1.25);c.days=$("cfgDays").value.split(",").map(Number);
+  S.hol=$("cfgHol").value.split(/[,\s]+/).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)});
+  S.sites=$("cfgSites").value.split(",").map(function(x){return x.trim()}).filter(Boolean);
+  var dn=$("cfgDev").value.trim();if(dn){DEV=dn;try{localStorage.setItem("bms-dev",DEV)}catch(e){}}
+  save();render();renderMgr(true);$("payMsg").textContent="Paramètres enregistrés."};
+$("photoBtn").onclick=function(){apiM("bms_getphotos",{p_shop:CFG.shop,p_mgr:MGR,p_day:S.date}).then(function(r){var h="";
+  Object.keys(r).forEach(function(id){var p=S.people.filter(function(x){return x.id===id})[0]||{n:id};if(String(r[id]).indexOf("data:image/jpeg;base64,")===0)h+='<figure class="ph"><img src="'+r[id]+'" alt="Selfie de '+esc(p.n)+'"><figcaption>'+esc(p.n)+'</figcaption></figure>'});
+  $("photoGal").innerHTML=h||'<p class="msg">Aucune photo ce jour.</p>'}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
+$("logBtn").onclick=function(){apiM("bms_getlog",{p_shop:CFG.shop,p_mgr:MGR,p_n:100}).then(function(rows){var nm={};S.people.forEach(function(p){nm[p.id]=p.n});
+  var t=rows.map(function(r){var w=String(r.who||"").replace(/employé (\S+)/,function(_,i){return "employé "+(nm[i]||i)}),d=String(r.detail||"").replace(/^emp:(\S+)/,function(_,i){return nm[i]||i});return new Date(r.at).toLocaleString("fr-FR")+" – "+w+" – "+r.act+(d?" – "+d:"")}).join("\n");
+  var a=$("logBox");a.value=t||"Journal vide.";a.classList.remove("hide")}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
+$("purgeBtn").onclick=function(){if($("purgeTxt").value!=="SUPPRIMER"){$("payMsg").textContent="Tapez SUPPRIMER dans le champ pour confirmer.";return}
+  apiM("bms_purge",{p_shop:CFG.shop,p_mgr:MGR,p_confirm:"SUPPRIMER"}).then(function(){$("purgeTxt").value="";$("payMsg").textContent="Données supprimées sur le serveur. Chaque appareil garde une copie locale : supprimez l’application pour l’effacer."}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
+load();S.hist=S.hist||{};S.hol=S.hol||[];S.sites=S.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8,otx:1.25,selfie:false},S.cfg||{});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
 $("session").value=S.session||"";$("date").value=S.date;render();cfgLoad();fillCfg();startSync(true);
 </script>
 <script>
