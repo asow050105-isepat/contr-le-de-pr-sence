@@ -1,4 +1,4 @@
-const CACHE = "bms-presence-v8";
+const CACHE = "bms-presence-v9";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./config.js", "./logo-bms.jpg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

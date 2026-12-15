@@ -100,7 +100,31 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 .bars small{font-size:.6rem;color:var(--muted)}
 .gal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ph{margin:0;text-align:center;font-size:.8rem}.ph img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
 .ptitle{display:none;margin:0 0 8px}
-@media print{body.pm main>*{display:none!important}body.pm #monthBoard{display:block!important}body.pm .ptitle{display:block}}
+@media print{body.pm .bar,body.pm .hero,body.pm #sync,body.pm #msg,body.pm .drawer,body.pm .scrim,body.pm .view>*:not(#monthBoard){display:none!important}body.pm .view{display:block!important}body.pm .ptitle{display:block}}
+.bt{font-size:1.1rem;margin:0 0 10px;letter-spacing:-.01em}
+.view{animation:in .3s ease both}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;margin-bottom:14px}
+.topbar{display:flex;align-items:center;gap:10px}
+.menubtn{display:inline-flex;gap:10px;align-items:center;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;padding:8px 14px;min-height:42px;border-radius:12px}
+.burger{width:18px;height:2px;background:#fff;position:relative;display:block;box-shadow:0 6px 0 #fff,0 -6px 0 #fff;border-radius:2px}
+.where{font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--pres-bg);color:var(--pres-t);white-space:nowrap}
+.role.warn{background:var(--late-bg);color:var(--late-t)}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;border-radius:30px;padding:8px 15px;min-height:40px;background:transparent;border:1px solid transparent;color:var(--muted);font-weight:700}
+.nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 18px -10px var(--acc)}
+.navlbl{flex:none;align-self:center;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 6px}
+.navlbl.g{color:var(--late-t);border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+.scrim{position:fixed;inset:0;background:rgba(5,20,12,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:40}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--solid);z-index:50;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto;transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;box-shadow:12px 0 40px -12px rgba(0,0,0,.45)}
+.drawer.open{transform:none;visibility:visible}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dhead img{width:56px;height:36px;object-fit:cover;border-radius:8px}.dhead b{flex:1;line-height:1.15}
+.grp{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 6px 6px}
+.drawer .item{display:flex;width:100%;justify-content:flex-start;gap:10px;background:transparent;border:0;border-radius:12px;padding:12px;font-weight:600;min-height:48px}
+.drawer .item.on{background:var(--pres-bg);color:var(--pres-t)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.noprint,.hero:before,.hero:after{display:none!important}.board{box-shadow:none;backdrop-filter:none}}
 </style>
@@ -115,9 +139,26 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </head>
 <body>
 <main>
-<header class="hero"><div class="logo"><img src="logo-bms.jpg" alt="Logo BMS" width="88" height="56"></div><div><h1>Présence du personnel</h1><p class="sub" id="today"></p></div><div class="clock" id="clock" aria-label="Heure"></div></header>
-
+<div class="bar noprint">
+  <div class="topbar">
+    <button id="menuBtn" type="button" class="menubtn" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span><span>Menu</span></button>
+    <span class="where" id="whereLbl">Aujourd’hui</span><span class="role">Mode local</span>
+  </div>
+  <nav class="nav" id="nav" aria-label="Sections de l’application">
+    <span class="navlbl">Employé</span>
+    <button type="button" data-v="pointage">Pointage</button><button type="button" data-v="jour">Aujourd’hui</button><button type="button" data-v="infos">Infos</button>
+    <span class="navlbl g">Gérant</span>
+    <button type="button" data-v="gerant">Accès</button><button type="button" class="mgronly" data-v="equipe">Équipe</button><button type="button" class="mgronly" data-v="bilan">Bilan</button><button type="button" class="mgronly" data-v="paie">Paie</button>
+  </nav>
+</div>
+<header class="hero" id="hero"><div class="logo"><img src="logo-bms.jpg" alt="Logo BMS" width="88" height="56"></div><div><h1>Présence du personnel</h1><p class="sub" id="today"></p></div><div class="clock" id="clock" aria-label="Heure"></div></header>
 <p class="msg" id="sync"></p>
+
+<p class="msg" id="msg"></p>
+<section class="view hide" data-view="pointage" aria-label="Pointage">
+<div class="board noprint" id="punchOff"><h2 class="bt">Pointage individuel</h2>
+  <p class="msg">Cet appareil n’est pas encore connecté à la base en ligne. Ouvrez « Connexion et infos » pour le connecter (une seule fois).</p>
+  <button class="main" type="button" data-v="infos">Aller à la connexion</button></div>
 <div class="board noprint hide" id="punchBox">
   <b>Pointer ma présence</b>
   <div class="row" style="margin-top:8px"><select id="pName" class="grow" aria-label="Mon nom"></select><input type="password" id="pPin" inputmode="numeric" autocomplete="off" placeholder="Mon code personnel" aria-label="Mon code personnel" style="width:180px"></div>
@@ -131,24 +172,12 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
     <div id="lvMine" class="msg"></div>
   </details>
 </div>
+</section>
+<section class="view hide" data-view="jour" aria-label="Aujourd’hui">
 <div class="row noprint">
-  <input type="text" id="session" class="grow" placeholder="Boutique ou équipe (ex. Boutique BMS)" aria-label="Boutique ou équipe">
+  <input type="text" id="session" class="grow mgronly" placeholder="Boutique ou équipe (ex. Boutique BMS)" aria-label="Boutique ou équipe">
   <input type="date" id="date" aria-label="Date">
 </div>
-
-<div class="board noprint mgronly">
-  <form id="addForm" class="row" onsubmit="return false">
-    <input type="text" id="newName" class="grow" placeholder="Nom de l’employé" aria-label="Nom de l’employé" autocomplete="off">
-    <select id="newSite" class="hide" aria-label="Site"></select><button class="main" id="addBtn" type="button">Ajouter</button>
-  </form>
-  <details>
-    <summary>Ajouter tous les employés d’un coup</summary>
-    <p class="msg">Un nom par ligne.</p>
-    <textarea id="bulk" placeholder="Awa Diop&#10;Moussa Fall&#10;Fatou Ndiaye"></textarea>
-    <div class="row" style="margin-top:8px"><button id="bulkBtn" type="button">Importer la liste</button></div>
-  </details>
-</div>
-
 <div class="board" aria-live="polite">
   <div class="ringwrap"><div class="ring" id="ring"><span id="ringTxt">0%</span></div><div class="ringlbl">Taux de présence<small id="ringSub"></small></div></div>
   <div class="counts">
@@ -159,7 +188,6 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <div class="bar" aria-hidden="true"><i id="bP" style="background:var(--pres)"></i><i id="bL" style="background:var(--late)"></i><i id="bA" style="background:var(--abs)"></i></div>
   <p class="pct" id="pct"></p>
 </div>
-
 <div class="row noprint">
   <input type="text" id="search" class="grow" placeholder="Rechercher un nom" aria-label="Rechercher un nom">
   <button id="allP" class="mgronly" type="button">Tous présents</button>
@@ -173,13 +201,29 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </div>
 
 <ul id="list"></ul>
-
-<div class="board noprint" style="margin-top:24px">
+</section>
+<section class="view hide mgronly" data-view="equipe" aria-label="Équipe">
+<div class="board noprint mgronly"><h2 class="bt">Ajouter des employés</h2>
+  <form id="addForm" class="row" onsubmit="return false">
+    <input type="text" id="newName" class="grow" placeholder="Nom de l’employé" aria-label="Nom de l’employé" autocomplete="off">
+    <select id="newSite" class="hide" aria-label="Site"></select><button class="main" id="addBtn" type="button">Ajouter</button>
+  </form>
+  <details>
+    <summary>Ajouter tous les employés d’un coup</summary>
+    <p class="msg">Un nom par ligne.</p>
+    <textarea id="bulk" placeholder="Awa Diop&#10;Moussa Fall&#10;Fatou Ndiaye"></textarea>
+    <div class="row" style="margin-top:8px"><button id="bulkBtn" type="button">Importer la liste</button></div>
+  </details>
+<div class="row" style="margin-top:12px"><button id="delAll" class="mgronly" type="button">Supprimer toute la liste</button></div>
+</div>
+</section>
+<section class="view hide mgronly" data-view="bilan" aria-label="Bilan et rapports">
+<div class="board noprint"><h2 class="bt">Rapport du jour</h2>
   <div class="row">
     <button class="main" id="reportBtn" type="button">Générer le rapport</button>
-    <button id="delAll" class="mgronly" type="button">Supprimer toute la liste</button>
+    
   </div>
-  <p class="msg" id="msg"></p>
+  
   <textarea id="report" class="hide" readonly aria-label="Rapport de présence"></textarea>
   <div class="row hide" id="copyRow" style="margin-top:8px"><button id="copyBtn" type="button">Copier le rapport</button></div>
 </div>
@@ -189,7 +233,16 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <div class="bars" id="chart" aria-label="Graphique des présences du mois"></div>
   <div style="overflow-x:auto"><table id="stats"></table></div>
 </div>
-<details class="board noprint mgronly" id="payBox"><summary>Horaires, sites, paie et codes employés</summary>
+<div class="board noprint mgronly"><h2 class="bt">Envoi WhatsApp aux gérants</h2>
+  <p class="msg">Numéros avec l’indicatif du pays, sans « + » ni espaces (ex. 221771234567). Plusieurs numéros : séparez-les par une virgule. Ils restent enregistrés sur cet appareil.</p>
+  <div class="row"><input type="text" id="waNums" class="grow" inputmode="tel" placeholder="221771234567, 221781234567" aria-label="Numéros WhatsApp des gérants"><button id="waSave" type="button">Enregistrer</button></div>
+  <div class="row" style="margin-top:8px"><button class="main" id="waDay" type="button">Envoyer le rapport du jour</button><button id="waMonth" type="button">Envoyer le bilan du mois (CSV)</button></div>
+  <div class="row" id="waBtns" style="margin-top:8px"></div>
+  <p class="msg" id="waMsg">WhatsApp s’ouvre avec le message déjà écrit : il suffit d’appuyer sur Envoyer.</p>
+</div>
+</section>
+<section class="view hide mgronly" data-view="paie" aria-label="Horaires et paie">
+<div class="board noprint mgronly" id="payBox"><h2 class="bt">Horaires, sites, paie et codes employés</h2>
   <p class="msg">Réservé au gérant : définissez d’abord un code gérant puis déverrouillez-le (section « Espace gérant »).</p>
   <div class="row"><label>Ouverture <input type="time" id="cfgStart"></label><label>Tolérance (min) <input type="number" id="cfgTol" min="0" style="width:80px"></label><label>Fermeture <input type="time" id="cfgEnd"></label></div>
   <div class="row" style="margin-top:8px"><label><input type="checkbox" id="cfgStrict"> Pointage individuel obligatoire : les employés ne peuvent plus pointer à la place des autres</label></div>
@@ -207,23 +260,24 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <div class="row" style="margin-top:8px"><button id="rateSave" type="button">Enregistrer les taux</button><button id="pinAll" type="button">Créer les codes de tous</button><button id="pinCopy" type="button">Copier les codes</button></div>
   <textarea id="pinList" class="hide" readonly style="margin-top:8px" aria-label="Codes des employés"></textarea>
   <p class="msg" id="payMsg"></p>
-</details>
-<details class="board noprint mgronly"><summary>Envoi WhatsApp aux gérants</summary>
-  <p class="msg">Numéros avec l’indicatif du pays, sans « + » ni espaces (ex. 221771234567). Plusieurs numéros : séparez-les par une virgule. Ils restent enregistrés sur cet appareil.</p>
-  <div class="row"><input type="text" id="waNums" class="grow" inputmode="tel" placeholder="221771234567, 221781234567" aria-label="Numéros WhatsApp des gérants"><button id="waSave" type="button">Enregistrer</button></div>
-  <div class="row" style="margin-top:8px"><button class="main" id="waDay" type="button">Envoyer le rapport du jour</button><button id="waMonth" type="button">Envoyer le bilan du mois (CSV)</button></div>
-  <div class="row" id="waBtns" style="margin-top:8px"></div>
-  <p class="msg" id="waMsg">WhatsApp s’ouvre avec le message déjà écrit : il suffit d’appuyer sur Envoyer.</p>
-</details>
-<details class="board noprint"><summary>Espace gérant</summary>
+</div>
+</section>
+<section class="view hide" data-view="gerant" aria-label="Accès gérant">
+<div class="board noprint" id="gerantIntro"><h2 class="bt">Espace gérant</h2><p class="msg">Réservé au gérant. Saisissez le code gérant pour afficher les onglets Équipe, Bilan et Paie. Sans code défini, ces onglets sont visibles par tous : définissez-en un.</p></div>
+<div class="board noprint"><h2 class="bt">Espace gérant</h2>
   <p class="msg" id="mgrMsg">Le code gérant empêche les employés d’ajouter ou de retirer des personnes.</p>
   <div class="row"><input type="password" id="mgrCode" class="grow" placeholder="Code gérant actuel" autocomplete="off" aria-label="Code gérant actuel"><button id="mgrUnlock" type="button">Déverrouiller</button></div>
   <div class="row" style="margin-top:8px"><input type="password" id="mgrNew" class="grow" placeholder="Nouveau code (vide = retirer le code)" autocomplete="off" aria-label="Nouveau code gérant"><button id="mgrSet" type="button">Enregistrer le code</button></div>
-</details>
-<details class="board noprint"><summary>Confidentialité et données personnelles</summary>
-  <p class="msg">Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée, et une photo d’arrivée est gardée 30 jours. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».</p>
-</details>
-<details class="board noprint" id="syncBox"><summary>Synchronisation entre appareils</summary>
+</div>
+<div class="board noprint mgronly"><h2 class="bt">Sauvegarde et restauration</h2>
+  <p class="msg">Les données restent sur cet appareil. Créez une sauvegarde pour les garder ailleurs ou les retrouver sur un autre téléphone.</p>
+  <div class="row"><button id="bkBtn" type="button">Créer la sauvegarde</button><button id="rsBtn" type="button">Restaurer depuis le texte</button></div>
+  <p class="msg" id="msg2"></p>
+  <textarea id="backup" placeholder="Collez ici une sauvegarde pour la restaurer"></textarea>
+</div>
+</section>
+<section class="view hide" data-view="infos" aria-label="Connexion et informations">
+<div class="board noprint" id="syncBox"><h2 class="bt">Synchronisation entre appareils</h2>
   <p class="msg">Renseignez les 3 informations de votre base en ligne (voir le fichier LISEZMOI). Le code boutique sert de mot de passe : gardez-le secret.</p>
   <div class="row"><input type="text" id="cfgUrl" class="grow" placeholder="Adresse du projet (https://xxxx.supabase.co)" aria-label="Adresse du projet"></div>
   <div class="row" style="margin-top:8px"><input type="text" id="cfgKey" class="grow" placeholder="Clé publique (anon ou publishable)" aria-label="Clé publique"></div>
@@ -231,14 +285,27 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <p class="msg" id="cfgState"></p>
   <div class="row mgronly"><button id="cfgLinkBtn" type="button">Copier le lien de configuration</button></div>
   <input type="text" id="cfgLink" class="hide grow" readonly aria-label="Lien de configuration" style="margin-top:8px;width:100%">
-</details>
-<details class="board noprint mgronly"><summary>Sauvegarde et restauration</summary>
-  <p class="msg">Les données restent sur cet appareil. Créez une sauvegarde pour les garder ailleurs ou les retrouver sur un autre téléphone.</p>
-  <div class="row"><button id="bkBtn" type="button">Créer la sauvegarde</button><button id="rsBtn" type="button">Restaurer depuis le texte</button></div>
-  <p class="msg" id="msg2"></p>
-  <textarea id="backup" placeholder="Collez ici une sauvegarde pour la restaurer"></textarea>
-</details>
+</div>
+<div class="board noprint"><h2 class="bt">Confidentialité et données personnelles</h2>
+  <p class="msg">Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée, et une photo d’arrivée est gardée 30 jours. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».</p>
+</div>
+</section>
 </main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="dhead"><img src="logo-bms.jpg" alt="" width="56" height="36"><b>Présence du personnel</b><button id="menuClose" type="button" aria-label="Fermer le menu">✕</button></div>
+  <span class="role">Mode local</span>
+  <p class="grp">Espace employé</p>
+  <button class="item" type="button" data-v="pointage">🕒 Pointage</button>
+  <button class="item" type="button" data-v="jour">📋 Aujourd’hui</button>
+  <button class="item" type="button" data-v="infos">⚙️ Connexion et infos</button>
+  <p class="grp">Espace gérant</p>
+  <button class="item" type="button" data-v="gerant">🔐 Accès gérant (code)</button>
+  <button class="item mgronly" type="button" data-v="equipe">👥 Équipe</button>
+  <button class="item mgronly" type="button" data-v="bilan">📊 Bilan et rapports</button>
+  <button class="item mgronly" type="button" data-v="paie">💰 Horaires et paie</button>
+</aside>
+
 
 <script>
 var KEY="presence-v1";
@@ -284,7 +351,7 @@ function reasonSel(p){if(p.s!=="a"&&p.s!=="l")return "";
   return '<label class="why">Motif <select data-note="'+p.id+'"><option value="">À préciser</option>'+WHY.map(function(w){return '<option'+(p.note===w?' selected':'')+'>'+w+'</option>'}).join("")+'</select></label>'}
 $("list").addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.note;if(!id)return;
   S.people.forEach(function(p){if(p.id===id){p.note=e.target.value;p.ts=Date.now()}});save();render()});
-function applyLock(r){document.body.classList.toggle("locked",r==="bad"||r==="locked");if(r==="ok")loadRates();
+function applyLock(r){document.body.classList.toggle("locked",r==="bad"||r==="locked");if(r==="ok")loadRates();setRole(r);showView(CUR,true);
   $("mgrMsg").textContent=r==="locked"?"Trop d’essais : réessayez dans 15 minutes.":r==="none"?"Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.":r==="ok"?"Mode gérant actif sur cet appareil.":"Liste verrouillée : seul le gérant peut ajouter ou retirer des employés."}
 function checkMgr(){if(!on()){$("mgrMsg").textContent="Le code gérant nécessite la synchronisation (voir « Synchronisation entre appareils »).";return Promise.resolve()}
   return api("bms_check",{p_shop:CFG.shop,p_mgr:MGR}).then(applyLock).catch(function(){})}
@@ -410,7 +477,7 @@ function renderExtra(){var has=S.sites.length>0,ns=$("newSite"),sf=$("siteFilter
   var h='<option value="">Mon nom…</option>'+S.people.filter(function(p){return !p.arch}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")}).map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join("");
   if(h!==lastP){var pn=$("pName"),cur=pn.value;pn.innerHTML=h;pn.value=cur;lastP=h}
   $("punchBox").classList.toggle("hide",!on());
-  document.body.classList.toggle("strict",!!(S.cfg&&S.cfg.strict));document.body.classList.toggle("pastlock",document.body.classList.contains("locked")&&S.date!==today());renderLeaves()}
+  document.body.classList.toggle("strict",!!(S.cfg&&S.cfg.strict));document.body.classList.toggle("pastlock",document.body.classList.contains("locked")&&S.date!==today());renderLeaves();$("punchOff").classList.toggle("hide",on())}
 $("siteFilter").onchange=function(){siteF=this.value;render()};
 function getPos(){return new Promise(function(res){if(!navigator.geolocation)return res(null);
   navigator.geolocation.getCurrentPosition(function(p){res({lat:p.coords.latitude,lng:p.coords.longitude})},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:20000})})}
@@ -521,8 +588,21 @@ $("logBtn").onclick=function(){apiM("bms_getlog",{p_shop:CFG.shop,p_mgr:MGR,p_n:
   var a=$("logBox");a.value=t||"Journal vide.";a.classList.remove("hide")}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
 $("purgeBtn").onclick=function(){if($("purgeTxt").value!=="SUPPRIMER"){$("payMsg").textContent="Tapez SUPPRIMER dans le champ pour confirmer.";return}
   apiM("bms_purge",{p_shop:CFG.shop,p_mgr:MGR,p_confirm:"SUPPRIMER"}).then(function(){$("purgeTxt").value="";$("payMsg").textContent="Données supprimées sur le serveur. Chaque appareil garde une copie locale : supprimez l’application pour l’effacer."}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
+var CUR="jour",MGRV={equipe:1,bilan:1,paie:1},VT={pointage:"Pointage",jour:"Aujourd’hui",equipe:"Équipe",bilan:"Bilan et rapports",paie:"Horaires et paie",gerant:"Accès gérant",infos:"Connexion et infos"};
+function closeMenu(){$("drawer").classList.remove("open");$("scrim").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false")}
+function openMenu(){$("drawer").classList.add("open");$("scrim").classList.add("open");$("menuBtn").setAttribute("aria-expanded","true");setTimeout(function(){$("menuClose").focus()},60)}
+function showView(v,keep){if(!VT[v])v="jour";if(MGRV[v]&&document.body.classList.contains("locked"))v="gerant";CUR=v;
+  [].forEach.call(document.querySelectorAll(".view"),function(x){x.classList.toggle("hide",x.dataset.view!==v)});
+  [].forEach.call(document.querySelectorAll("[data-v]"),function(b){var on=b.dataset.v===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  $("whereLbl").textContent=VT[v];$("hero").classList.toggle("hide",v!=="jour"&&v!=="pointage");closeMenu();
+  if(!keep){try{localStorage.setItem("bms-view",v)}catch(e){}window.scrollTo(0,0)}
+  var a=document.querySelector("#nav [data-v].on");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
+function setRole(r){var t=r==="ok"?"Gérant connecté":r==="none"?"Sans code gérant":"Employé";[].forEach.call(document.querySelectorAll(".role"),function(x){x.textContent=t;x.classList.toggle("warn",r==="none")})}
+$("menuBtn").onclick=openMenu;$("menuClose").onclick=function(){closeMenu();$("menuBtn").focus()};$("scrim").onclick=closeMenu;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("drawer").classList.contains("open")){closeMenu();$("menuBtn").focus()}});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)showView(b.dataset.v)});
 load();S.hist=S.hist||{};S.hol=S.hol||[];S.sites=S.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8,otx:1.25,selfie:false},S.cfg||{});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
-$("session").value=S.session||"";$("date").value=S.date;render();cfgLoad();fillCfg();startSync(true);
+$("session").value=S.session||"";$("date").value=S.date;render();cfgLoad();fillCfg();startSync(true);var sv="";try{sv=localStorage.getItem("bms-view")||""}catch(e){}showView(sv||(on()?"pointage":"jour"),true);
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
