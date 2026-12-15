@@ -10,26 +10,28 @@
 @property --p{syntax:"<number>";inherits:false;initial-value:0}
 :root{--bg1:#ffffff;--bg2:#e4f4ea;--surface:rgba(255,255,255,.8);--solid:#fff;--ink:#10261b;--muted:#547064;--line:rgba(20,90,60,.16);--acc:#1b7f4f;--acc2:#2fae72;
 --pres:#16a34a;--pres-t:#166534;--pres-bg:rgba(22,163,74,.14);--abs:#ef4444;--abs-t:#b91c1c;--abs-bg:rgba(239,68,68,.13);--late:#f59e0b;--late-t:#b45309;--late-bg:rgba(245,158,11,.17);
---shadow:0 12px 32px -14px rgba(20,90,60,.35);--g1:rgba(47,174,114,.2);--g2:rgba(27,127,79,.1);
+--shadow:0 12px 32px -14px rgba(20,90,60,.35);--g1:rgba(47,174,114,.2);--g2:rgba(27,127,79,.1);--hero1:#0f5132;--r:22px;--line2:rgba(20,90,60,.3);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg1:#08130e;--bg2:#0b1f16;--surface:rgba(255,255,255,.06);--solid:#12251b;--ink:#ecf8f1;--muted:#9bb8a9;--line:rgba(255,255,255,.11);--acc:#1f9d64;--acc2:#34c486;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#08130e;--bg2:#0b1f16;--surface:rgba(255,255,255,.06);--solid:#12251b;--ink:#ecf8f1;--muted:#9bb8a9;--line:rgba(255,255,255,.11);--acc:#1f9d64;--acc2:#34c486;
 --pres:#4ade80;--pres-t:#86efac;--pres-bg:rgba(74,222,128,.15);--abs:#f87171;--abs-t:#fca5a5;--abs-bg:rgba(248,113,113,.16);--late:#fbbf24;--late-t:#fcd34d;--late-bg:rgba(251,191,36,.16);
 --shadow:0 14px 36px -16px rgba(0,0,0,.75);--g1:rgba(52,196,134,.18);--g2:rgba(31,157,100,.12)}}
+:root[data-theme="dark"]{--bg1:#08130e;--bg2:#0b1f16;--surface:rgba(255,255,255,.06);--solid:#12251b;--ink:#ecf8f1;--muted:#9bb8a9;--line:rgba(255,255,255,.11);--acc:#1f9d64;--acc2:#34c486;
+--pres:#4ade80;--pres-t:#86efac;--pres-bg:rgba(74,222,128,.15);--abs:#f87171;--abs-t:#fca5a5;--abs-bg:rgba(248,113,113,.16);--late:#fbbf24;--late-t:#fcd34d;--late-bg:rgba(251,191,36,.16);
+--shadow:0 14px 36px -16px rgba(0,0,0,.75);--g1:rgba(52,196,134,.18);--g2:rgba(31,157,100,.12)}
 *,*:before,*:after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;
+body{margin:0;min-height:100vh;color:var(--ink);font:1rem/1.45 "Bricolage Grotesque",system-ui,sans-serif;
 background:radial-gradient(900px 520px at 8% -8%,var(--g1),transparent 60%),radial-gradient(800px 520px at 100% 0,var(--g2),transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
 main{max-width:780px;margin:0 auto;padding:18px 14px 70px}
-.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:20px;border-radius:24px;color:#fff;margin-bottom:16px;
-background:linear-gradient(135deg,#0f5132,var(--acc) 55%,var(--acc2));box-shadow:0 18px 40px -16px var(--acc)}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
-.hero:before{width:180px;height:180px;right:-50px;top:-70px}.hero:after{width:110px;height:110px;right:90px;bottom:-60px}
-.logo{flex:none;width:88px;height:56px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.55);box-shadow:0 8px 20px -8px rgba(0,0,0,.45);background:#1f7a4d}
-.logo img{display:block;width:100%;height:100%;object-fit:cover}
-.hero div{position:relative;z-index:1}
-h1{font-size:clamp(1.3rem,4.6vw,1.9rem);font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.1}
-.sub{margin:4px 0 0;opacity:.9;text-transform:capitalize;font-size:.95rem}
-.clock{margin-left:auto;font-weight:800;font-size:clamp(1.5rem,6vw,2.3rem);font-variant-numeric:tabular-nums}
+
+
+
+
+
+
+
+
+
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input,textarea,button,select{font:inherit;color:inherit}
 input[type=text],input[type=date],input[type=month],input[type=password],textarea,select{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-width:0}
@@ -52,7 +54,7 @@ button.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff
 .c-p{background:var(--pres-bg);color:var(--pres-t)}.c-p:before{background:var(--pres)}
 .c-a{background:var(--abs-bg);color:var(--abs-t)}.c-a:before{background:var(--abs)}
 .c-l{background:var(--late-bg);color:var(--late-t)}.c-l:before{background:var(--late)}
-.bar{height:10px;border-radius:6px;background:var(--line);margin-top:14px;display:flex;overflow:hidden}
+
 .bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .pct{color:var(--muted);font-size:.9rem;margin:8px 0 0}
 ul{list-style:none;margin:14px 0 0;padding:0}
@@ -100,33 +102,99 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 .bars small{font-size:.6rem;color:var(--muted)}
 .gal{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.ph{margin:0;text-align:center;font-size:.8rem}.ph img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
 .ptitle{display:none;margin:0 0 8px}
-@media print{body.pm .bar,body.pm .hero,body.pm #sync,body.pm #msg,body.pm .drawer,body.pm .scrim,body.pm .view>*:not(#monthBoard){display:none!important}body.pm .view{display:block!important}body.pm .ptitle{display:block}}
+@media print{body.pm .top,body.pm #sync,body.pm #msg,body.pm .drawer,body.pm .scrim,body.pm .view>*:not(#monthBoard){display:none!important}body.pm .view{display:block!important}body.pm .ptitle{display:block}}
 .bt{font-size:1.1rem;margin:0 0 10px;letter-spacing:-.01em}
 .view{animation:in .3s ease both}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;margin-bottom:14px}
-.topbar{display:flex;align-items:center;gap:10px}
-.menubtn{display:inline-flex;gap:10px;align-items:center;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;padding:8px 14px;min-height:42px;border-radius:12px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Refonte : bandeau, vues, cadres ===== */
+html:root[data-accent="bleu"]{--acc:#2563eb;--acc2:#38bdf8;--hero1:#1e3a8a;--g1:rgba(56,189,248,.2);--g2:rgba(37,99,235,.1)}
+html:root[data-accent="violet"]{--acc:#7c3aed;--acc2:#c084fc;--hero1:#4c1d95;--g1:rgba(192,132,252,.2);--g2:rgba(124,58,237,.1)}
+html.calm *,html.calm *:before,html.calm *:after{animation:none!important;transition:none!important}
+body.noscroll{overflow:hidden}
+main{max-width:840px;padding:10px 14px 90px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin:0 0 16px;padding:10px;border-radius:24px;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--acc) 62%,var(--acc2));box-shadow:0 18px 36px -16px var(--acc)}
+.top:before,.top:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
+.top:before{width:200px;height:200px;right:-60px;top:-90px}.top:after{width:120px;height:120px;right:110px;bottom:-80px}
+.brandrow{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.menubtn{flex:none;display:inline-flex;gap:9px;align-items:center;font-weight:700;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);padding:8px 13px;min-height:44px;border-radius:14px;box-shadow:none}
 .burger{width:18px;height:2px;background:#fff;position:relative;display:block;box-shadow:0 6px 0 #fff,0 -6px 0 #fff;border-radius:2px}
-.where{font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.role{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--pres-bg);color:var(--pres-t);white-space:nowrap}
-.role.warn{background:var(--late-bg);color:var(--late-t)}
-.nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.blogo{flex:none;width:52px;height:34px;object-fit:cover;border-radius:9px;border:2px solid rgba(255,255,255,.6)}
+.bt1{flex:1;min-width:0;line-height:1.15}.bt1 b{display:block;font-size:1.05rem;letter-spacing:-.01em}
+.bt1 small{display:block;opacity:.88;font-size:.78rem;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role{flex:none;display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;white-space:nowrap}
+.drawer .role{background:var(--pres-bg);color:var(--pres-t)}
+.role.warn{background:#fde68a;color:#78350f}
+.nav{position:relative;z-index:1;display:flex;gap:4px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
 .nav::-webkit-scrollbar{display:none}
-.nav button{flex:none;border-radius:30px;padding:8px 15px;min-height:40px;background:transparent;border:1px solid transparent;color:var(--muted);font-weight:700}
-.nav button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 8px 18px -10px var(--acc)}
-.navlbl{flex:none;align-self:center;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 6px}
-.navlbl.g{color:var(--late-t);border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+.nav button{flex:none;border-radius:30px;padding:8px 15px;min-height:40px;background:transparent;border:1px solid transparent;color:rgba(255,255,255,.88);font-weight:700;box-shadow:none}
+.nav button.on{background:#fff;color:var(--hero1);box-shadow:0 8px 18px -8px rgba(0,0,0,.55)}
+.navlbl{flex:none;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:0 6px}
+.navlbl.g{border-left:2px solid rgba(255,255,255,.35);margin-left:6px;padding-left:12px}
+body.scrolled .top{padding:6px 10px}body.scrolled .bt1 small,body.scrolled .blogo,body.scrolled .role{display:none}body.scrolled .nav{margin-top:6px}
+.vhead{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.vt{flex:1;min-width:0;margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.ib{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;font-weight:700;line-height:1;background:var(--solid);border:1px solid var(--line);box-shadow:var(--shadow)}
+body.athome .vhead .ib{display:none}
+.board{position:relative;overflow:hidden;border-radius:var(--r);padding:18px;margin:0 0 14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.board:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bt{display:flex;align-items:center;gap:9px;font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin:2px 0 10px}
+.bt:before{content:"";flex:none;width:11px;height:11px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+input[type=text],input[type=date],input[type=month],input[type=password],input[type=number],input[type=time],textarea,select{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--g1)}
+textarea{min-height:100px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none}
+button{border-radius:14px;min-height:44px}
+button.main{box-shadow:0 10px 22px -12px var(--acc)}
+table{border-radius:14px;overflow:hidden}
+th{background:var(--line);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+tr:nth-child(even) td{background:rgba(20,90,60,.04)}
+li{border-radius:18px}
+.seg2{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--line)}
+.seg2 button{border:0;background:transparent;border-radius:12px;padding:9px 16px;min-height:40px;color:var(--muted);font-weight:700;box-shadow:none}
+.seg2 button[aria-pressed=true]{background:var(--solid);color:var(--ink);box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.sw{width:46px;height:46px;min-height:46px;border-radius:50%;padding:0;border:3px solid transparent;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.setrow:first-of-type{border-top:0}.setrow>span{font-weight:700}
 .scrim{position:fixed;inset:0;background:rgba(5,20,12,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:40}
 .scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:var(--solid);z-index:50;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto;transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;box-shadow:12px 0 40px -12px rgba(0,0,0,.45)}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(86vw,330px);background:var(--solid);z-index:50;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 24px;overflow-y:auto;transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;box-shadow:14px 0 44px -12px rgba(0,0,0,.5)}
 .drawer.open{transform:none;visibility:visible}
-.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.dhead img{width:56px;height:36px;object-fit:cover;border-radius:8px}.dhead b{flex:1;line-height:1.15}
-.grp{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 6px 6px}
-.drawer .item{display:flex;width:100%;justify-content:flex-start;gap:10px;background:transparent;border:0;border-radius:12px;padding:12px;font-weight:600;min-height:48px}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dhead img{width:56px;height:36px;object-fit:cover;border-radius:9px}.dhead b{flex:1;line-height:1.15}
+.grp{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 6px 6px}
+.drawer .item{display:flex;width:100%;justify-content:flex-start;gap:12px;background:transparent;border:0;border-radius:14px;padding:12px;font-weight:600;min-height:48px;box-shadow:none}
 .drawer .item.on{background:var(--pres-bg);color:var(--pres-t)}
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,20,12,.62)}
+.modal[hidden]{display:none}
+.mbox{width:min(100%,390px);background:var(--solid);border-radius:var(--r);padding:20px;box-shadow:0 30px 60px -20px #000;animation:in .2s ease both}
+.mbox input{width:100%;margin:6px 0}.err{color:var(--abs-t);font-weight:600}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9999;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{body{background:#fff}.noprint,.hero:before,.hero:after{display:none!important}.board{box-shadow:none;backdrop-filter:none}}
+@media print{body{background:#fff}.noprint,.board{box-shadow:none;backdrop-filter:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
@@ -139,10 +207,12 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </head>
 <body>
 <main>
-<div class="bar noprint">
-  <div class="topbar">
+<header class="top noprint" id="top">
+  <div class="brandrow">
     <button id="menuBtn" type="button" class="menubtn" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span><span>Menu</span></button>
-    <span class="where" id="whereLbl">Aujourd’hui</span><span class="role">Mode local</span>
+    <img class="blogo" src="logo-bms.jpg" alt="" width="52" height="34">
+    <div class="bt1"><b>Présence du personnel</b><small><span id="today"></span> · <span id="clock"></span></small></div>
+    <span class="role">Mode local</span>
   </div>
   <nav class="nav" id="nav" aria-label="Sections de l’application">
     <span class="navlbl">Employé</span>
@@ -150,21 +220,20 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
     <span class="navlbl g">Gérant</span>
     <button type="button" data-v="gerant">Accès</button><button type="button" class="mgronly" data-v="equipe">Équipe</button><button type="button" class="mgronly" data-v="bilan">Bilan</button><button type="button" class="mgronly" data-v="paie">Paie</button>
   </nav>
-</div>
-<header class="hero" id="hero"><div class="logo"><img src="logo-bms.jpg" alt="Logo BMS" width="88" height="56"></div><div><h1>Présence du personnel</h1><p class="sub" id="today"></p></div><div class="clock" id="clock" aria-label="Heure"></div></header>
+</header>
 <p class="msg" id="sync"></p>
 
 <p class="msg" id="msg"></p>
 <section class="view hide" data-view="pointage" aria-label="Pointage">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Pointage</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint" id="punchOff"><h2 class="bt">Pointage individuel</h2>
   <p class="msg">Cet appareil n’est pas encore connecté à la base en ligne. Ouvrez « Connexion et infos » pour le connecter (une seule fois).</p>
   <button class="main" type="button" data-v="infos">Aller à la connexion</button></div>
 <div class="board noprint hide" id="punchBox">
   <b>Pointer ma présence</b>
   <div class="row" style="margin-top:8px"><select id="pName" class="grow" aria-label="Mon nom"></select><input type="password" id="pPin" inputmode="numeric" autocomplete="off" placeholder="Mon code personnel" aria-label="Mon code personnel" style="width:180px"></div>
-  <label style="margin-top:8px;font-size:.88rem"><input type="checkbox" id="pConsent"> J’accepte que mon heure, ma position (vérifiée, non conservée) et ma photo si elle est demandée soient enregistrées pour le suivi de présence.</label>
+  <label style="margin-top:8px;font-size:.88rem"><input type="checkbox" id="pConsent"> J’accepte que mon heure d’arrivée et de départ, et ma position (vérifiée mais non conservée), soient enregistrées pour le suivi de présence.</label>
   <div class="row" style="margin-top:8px"><button class="main" id="pIn" type="button">Arrivée</button><button id="pOut" type="button">Départ</button></div>
-  <input type="file" id="pPhoto" accept="image/*" capture="user" class="hide">
   <p class="msg" id="pMsg">Si le gérant a activé la zone de travail, votre téléphone doit être sur place avec la localisation activée. Sans réseau, le pointage est gardé sur le téléphone puis envoyé automatiquement.</p>
   <details><summary>Demander un congé</summary>
     <div class="row" style="margin-top:8px"><label>Du <input type="date" id="lvFrom"></label><label>Au <input type="date" id="lvTo"></label><select id="lvType" aria-label="Type"><option>Congé</option><option>Maladie</option><option>Permission</option><option>Autre</option></select></div>
@@ -174,6 +243,7 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </div>
 </section>
 <section class="view hide" data-view="jour" aria-label="Aujourd’hui">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Aujourd’hui</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="row noprint">
   <input type="text" id="session" class="grow mgronly" placeholder="Boutique ou équipe (ex. Boutique BMS)" aria-label="Boutique ou équipe">
   <input type="date" id="date" aria-label="Date">
@@ -203,6 +273,7 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 <ul id="list"></ul>
 </section>
 <section class="view hide mgronly" data-view="equipe" aria-label="Équipe">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Équipe</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint mgronly"><h2 class="bt">Ajouter des employés</h2>
   <form id="addForm" class="row" onsubmit="return false">
     <input type="text" id="newName" class="grow" placeholder="Nom de l’employé" aria-label="Nom de l’employé" autocomplete="off">
@@ -218,6 +289,7 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </div>
 </section>
 <section class="view hide mgronly" data-view="bilan" aria-label="Bilan et rapports">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Bilan et rapports</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint"><h2 class="bt">Rapport du jour</h2>
   <div class="row">
     <button class="main" id="reportBtn" type="button">Générer le rapport</button>
@@ -242,33 +314,38 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </div>
 </section>
 <section class="view hide mgronly" data-view="paie" aria-label="Horaires et paie">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Horaires et paie</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint mgronly" id="payBox"><h2 class="bt">Horaires, sites, paie et codes employés</h2>
   <p class="msg">Réservé au gérant : définissez d’abord un code gérant puis déverrouillez-le (section « Espace gérant »).</p>
   <div class="row"><label>Ouverture <input type="time" id="cfgStart"></label><label>Tolérance (min) <input type="number" id="cfgTol" min="0" style="width:80px"></label><label>Fermeture <input type="time" id="cfgEnd"></label></div>
   <div class="row" style="margin-top:8px"><label><input type="checkbox" id="cfgStrict"> Pointage individuel obligatoire : les employés ne peuvent plus pointer à la place des autres</label></div>
-  <div class="row" style="margin-top:8px"><label>Jours travaillés <select id="cfgDays"><option value="1,2,3,4,5,6">Lun–Sam</option><option value="1,2,3,4,5">Lun–Ven</option><option value="0,1,2,3,4,5,6">7j/7</option></select></label><label>Heures normales/jour <input type="number" id="cfgHrs" min="1" max="16" style="width:70px"></label><label>Coef. heures sup <input type="number" id="cfgOtx" step="0.05" min="1" style="width:80px"></label></div>
-  <div class="row" style="margin-top:8px"><label><input type="checkbox" id="cfgSelfie"> Selfie obligatoire à l’arrivée</label></div>
-  <div class="row" style="margin-top:8px"><input type="text" id="cfgHol" class="grow" placeholder="Jours fériés (AAAA-MM-JJ, séparés par des virgules)" aria-label="Jours fériés"><input type="text" id="cfgDev" placeholder="Nom de cet appareil" aria-label="Nom de cet appareil" style="width:170px"></div>
+  <div class="row" style="margin-top:8px"><label>Jours travaillés <select id="cfgDays"><option value="1,2,3,4,5,6">Lun–Sam</option><option value="1,2,3,4,5">Lun–Ven</option><option value="0,1,2,3,4,5,6">7j/7</option></select></label><label>Heures normales/jour <input type="number" id="cfgHrs" min="1" max="16" style="width:70px"></label></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="cfgHol" class="grow" placeholder="Jours fériés (AAAA-MM-JJ, séparés par des virgules)" aria-label="Jours fériés"></div>
   <div class="row" style="margin-top:8px"><input type="text" id="cfgSites" class="grow" placeholder="Sites, séparés par des virgules (facultatif)" aria-label="Sites"><button class="main" id="cfgSave" type="button">Enregistrer</button></div>
   <div class="row" style="margin-top:8px"><select id="geoSite" aria-label="Site à localiser"></select><label>Rayon <input type="number" id="geoR" value="100" min="20" style="width:80px"> m</label><button id="geoBtn" type="button">Définir la zone ici</button><button id="geoOff" type="button">Désactiver la zone</button></div>
   <div style="overflow-x:auto"><table id="mgrTable"></table></div>
   <p style="margin:14px 0 4px"><b>Demandes de congé</b></p><div id="lvMgr"></div>
-  <div class="row" style="margin-top:8px"><button id="photoBtn" type="button">Photos d’arrivée du jour</button><button id="logBtn" type="button">Journal des modifications</button></div>
-  <div id="photoGal" class="gal"></div>
+  <div class="row" style="margin-top:8px"><button id="logBtn" type="button">Journal des modifications</button></div>
   <textarea id="logBox" class="hide" readonly style="margin-top:8px" aria-label="Journal des modifications"></textarea>
-  <div class="row" style="margin-top:12px"><input type="text" id="purgeTxt" class="grow" placeholder="Tapez SUPPRIMER pour tout effacer" aria-label="Confirmation de suppression"><button id="purgeBtn" type="button">Supprimer toutes les données</button></div>
-  <div class="row" style="margin-top:8px"><button id="rateSave" type="button">Enregistrer les taux</button><button id="pinAll" type="button">Créer les codes de tous</button><button id="pinCopy" type="button">Copier les codes</button></div>
+  <div class="row" style="margin-top:8px"><button id="pinAll" type="button">Créer les codes de tous</button><button id="pinCopy" type="button">Copier les codes</button></div>
+  <label style="margin-top:8px;font-size:.9rem"><input type="checkbox" id="waCfg"> Joindre le lien de connexion de l’appareil (contient le code boutique : à réserver aux employés)</label>
   <textarea id="pinList" class="hide" readonly style="margin-top:8px" aria-label="Codes des employés"></textarea>
   <p class="msg" id="payMsg"></p>
 </div>
 </section>
 <section class="view hide" data-view="gerant" aria-label="Accès gérant">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Accès gérant</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint" id="gerantIntro"><h2 class="bt">Espace gérant</h2><p class="msg">Réservé au gérant. Saisissez le code gérant pour afficher les onglets Équipe, Bilan et Paie. Sans code défini, ces onglets sont visibles par tous : définissez-en un.</p></div>
 <div class="board noprint"><h2 class="bt">Espace gérant</h2>
   <p class="msg" id="mgrMsg">Le code gérant empêche les employés d’ajouter ou de retirer des personnes.</p>
   <div class="row"><input type="password" id="mgrCode" class="grow" placeholder="Code gérant actuel" autocomplete="off" aria-label="Code gérant actuel"><button id="mgrUnlock" type="button">Déverrouiller</button></div>
-  <div class="row" style="margin-top:8px"><input type="password" id="mgrNew" class="grow" placeholder="Nouveau code (vide = retirer le code)" autocomplete="off" aria-label="Nouveau code gérant"><button id="mgrSet" type="button">Enregistrer le code</button></div>
+  <div class="row" style="margin-top:8px"><input type="password" id="mgrNew" class="grow" placeholder="Nouveau code" autocomplete="off" aria-label="Nouveau code gérant"><button id="mgrSet" type="button">Enregistrer le code</button></div>
 </div>
+<div class="board noprint mgronly" id="rstBox"><h2 class="bt">Code de remise à zéro</h2>
+  <p class="msg">Ce code, que vous choisissez vous-même, sera demandé avant chaque « Remettre à zéro » de la liste du jour (4 caractères minimum).</p>
+  <div class="row"><input type="password" id="rstOld" class="grow hide" placeholder="Code actuel" autocomplete="off" aria-label="Code de remise à zéro actuel"></div>
+  <div class="row" style="margin-top:8px"><input type="password" id="rstNew" class="grow" placeholder="Nouveau code" autocomplete="off" aria-label="Nouveau code de remise à zéro"><button id="rstSet" type="button" class="main">Enregistrer</button></div>
+  <p class="msg" id="rstMsg"></p></div>
 <div class="board noprint mgronly"><h2 class="bt">Sauvegarde et restauration</h2>
   <p class="msg">Les données restent sur cet appareil. Créez une sauvegarde pour les garder ailleurs ou les retrouver sur un autre téléphone.</p>
   <div class="row"><button id="bkBtn" type="button">Créer la sauvegarde</button><button id="rsBtn" type="button">Restaurer depuis le texte</button></div>
@@ -277,6 +354,7 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
 </div>
 </section>
 <section class="view hide" data-view="infos" aria-label="Connexion et informations">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Connexion et informations</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
 <div class="board noprint" id="syncBox"><h2 class="bt">Synchronisation entre appareils</h2>
   <p class="msg">Renseignez les 3 informations de votre base en ligne (voir le fichier LISEZMOI). Le code boutique sert de mot de passe : gardez-le secret.</p>
   <div class="row"><input type="text" id="cfgUrl" class="grow" placeholder="Adresse du projet (https://xxxx.supabase.co)" aria-label="Adresse du projet"></div>
@@ -287,13 +365,30 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <input type="text" id="cfgLink" class="hide grow" readonly aria-label="Lien de configuration" style="margin-top:8px;width:100%">
 </div>
 <div class="board noprint"><h2 class="bt">Confidentialité et données personnelles</h2>
-  <p class="msg">Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée, et une photo d’arrivée est gardée 30 jours. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».</p>
+  <p class="msg">Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».</p>
 </div>
+</section>
+<section class="view hide" data-view="reglages" aria-label="Paramètres">
+  <div class="vhead"><button class="ib" type="button" data-back aria-label="Retour">←</button><h1 class="vt">Paramètres</h1><button class="ib" type="button" data-exit aria-label="Fermer cette page">✕</button></div>
+  <div class="board noprint"><h2 class="bt">Langue</h2>
+    <div class="seg2" id="setLang" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">Français</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+  </div>
+  <div class="board noprint"><h2 class="bt">Affichage</h2>
+    <div class="setrow"><span>Thème</span><div class="seg2" id="setTheme" role="group" aria-label="Thème"><button type="button" data-theme="auto" aria-pressed="true">Auto</button><button type="button" data-theme="light" aria-pressed="false">Clair</button><button type="button" data-theme="dark" aria-pressed="false">Sombre</button></div></div>
+    <div class="setrow"><span>Luminosité de l’application</span><span id="dimVal">100 %</span><input type="range" id="setDim" min="40" max="100" step="5" value="100" aria-label="Luminosité de l’application"></div>
+    <p class="msg">Assombrit seulement l’application. Pour la luminosité de l’écran du téléphone, utilisez ses réglages.</p>
+    <div class="setrow"><span>Taille du texte</span><div class="seg2" id="setFs" role="group" aria-label="Taille du texte"><button type="button" data-fs="90" aria-pressed="false">Petit</button><button type="button" data-fs="100" aria-pressed="true">Normal</button><button type="button" data-fs="115" aria-pressed="false">Grand</button><button type="button" data-fs="130" aria-pressed="false">Très grand</button></div></div>
+    <div class="setrow"><span>Couleur</span><div class="row" id="setAcc" role="group" aria-label="Couleur"><button type="button" class="sw" data-accent="vert" aria-label="Vert" aria-pressed="true" style="background:linear-gradient(135deg,#0f5132,#2fae72)"></button><button type="button" class="sw" data-accent="bleu" aria-label="Bleu" aria-pressed="false" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8)"></button><button type="button" class="sw" data-accent="violet" aria-label="Violet" aria-pressed="false" style="background:linear-gradient(135deg,#4c1d95,#c084fc)"></button></div></div>
+  </div>
+  <div class="board noprint"><h2 class="bt">Confort</h2>
+    <div class="setrow"><span>Réduire les animations</span><label><input type="checkbox" id="setMotion"> Activé</label></div>
+    <div class="row" style="margin-top:10px"><button type="button" id="setReset">Rétablir les réglages par défaut</button></div>
+  </div>
 </section>
 </main>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="dhead"><img src="logo-bms.jpg" alt="" width="56" height="36"><b>Présence du personnel</b><button id="menuClose" type="button" aria-label="Fermer le menu">✕</button></div>
+  <div class="dhead"><button id="menuClose" class="ib" type="button" aria-label="Retour : fermer le menu">←</button><img src="logo-bms.jpg" alt="" width="56" height="36"><b>Présence du personnel</b></div>
   <span class="role">Mode local</span>
   <p class="grp">Espace employé</p>
   <button class="item" type="button" data-v="pointage">🕒 Pointage</button>
@@ -304,7 +399,15 @@ body.pastlock .seg,body.pastlock .dep,body.pastlock .why{display:none}
   <button class="item mgronly" type="button" data-v="equipe">👥 Équipe</button>
   <button class="item mgronly" type="button" data-v="bilan">📊 Bilan et rapports</button>
   <button class="item mgronly" type="button" data-v="paie">💰 Horaires et paie</button>
+  <p class="grp">Application</p>
+  <button class="item" type="button" data-v="reglages">🎛️ Paramètres</button>
 </aside>
+<div class="modal" id="dlg" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <h2 class="bt" id="dlgT"></h2><p class="msg" id="dlgM"></p>
+  <input type="password" id="dlgIn" autocomplete="off" aria-label="Code"><p class="msg err" id="dlgE"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><button id="dlgNo" type="button">Annuler</button><button id="dlgOk" type="button" class="main">Confirmer</button></div>
+</div></div>
+<div id="dim" aria-hidden="true"></div>
 
 
 <script>
@@ -327,11 +430,11 @@ function apiM(fn,body){return api(fn,body).then(function(r){if(r&&r.err)throw ne
 function api(fn,body){return fetch(CFG.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t||r.status)});return r.text().then(function(t){return t?JSON.parse(t):null})})}
 function pull(all){return api("bms_get",{p_shop:CFG.shop,p_keys:all?null:["staff","leaves","day:"+S.date]})}
 function merge(rows){var ch=false;rows.forEach(function(r){
-  if(r.rk==="staff"){var v=r.rv||{};if((v.v||0)>(S.sv||0)){S.sv=v.v;S.session=v.session||"";S.sites=v.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8,otx:1.25,selfie:false},v.cfg||{});S.hol=v.hol||[];S.people=(v.people||[]).map(function(x){return{id:x.id,n:x.n,site:x.site||"",start:x.start||"",end:x.end||"",days:x.days||[],arch:!!x.arch,since:x.since||"",s:"",t:"",ts:0,note:"",out:""}});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();S.sig=sigOf();ch=true}}
+  if(r.rk==="staff"){var v=r.rv||{};if((v.v||0)>(S.sv||0)){S.sv=v.v;S.session=v.session||"";S.sites=v.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8},v.cfg||{});S.hol=v.hol||[];S.people=(v.people||[]).map(function(x){return{id:x.id,n:x.n,site:x.site||"",start:x.start||"",end:x.end||"",days:x.days||[],arch:!!x.arch,since:x.since||"",s:"",t:"",ts:0,note:"",out:""}});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();S.sig=sigOf();ch=true}}
   else if(r.rk==="leaves"){var nl=r.rv||[];if(JSON.stringify(nl)!==JSON.stringify(LEAVES)){LEAVES=nl;ch=true}}else if(r.rk.indexOf("day:")===0){var d=r.rk.slice(4),loc=S.hist[d]||{},rem=r.rv||{};Object.keys(rem).forEach(function(id){if(!loc[id]||(rem[id][2]||0)>(loc[id][2]||0)){loc[id]=rem[id];ch=true}});S.hist[d]=loc}});
   if(ch){applyDate();$("session").value=S.session||""}return ch}
 function flush(){if(!on()||syncing)return Promise.resolve();var ks=Object.keys(dirty);if(!ks.length)return Promise.resolve();syncing=true;dirty={};
-  return Promise.all(ks.map(function(k){var v=k==="staff"?{v:S.sv||Date.now(),session:S.session,sites:S.sites||[],cfg:S.cfg||{},hol:S.hol||[],people:S.people.map(function(p){return{id:p.id,n:p.n,site:p.site||"",start:p.start||"",end:p.end||"",days:p.days||[],arch:!!p.arch,since:p.since||""}})}:(S.hist[k.slice(4)]||{});return apiM("bms_put",{p_shop:CFG.shop,p_k:k,p_v:v,p_mgr:MGR||null,p_dev:DEV})}))
+  return Promise.all(ks.map(function(k){var v=k==="staff"?{v:S.sv||Date.now(),session:S.session,sites:S.sites||[],cfg:S.cfg||{},hol:S.hol||[],people:S.people.map(function(p){return{id:p.id,n:p.n,site:p.site||"",start:p.start||"",end:p.end||"",days:p.days||[],arch:!!p.arch,since:p.since||""}})}:(S.hist[k.slice(4)]||{});return apiM("bms_put",{p_shop:CFG.shop,p_k:k,p_v:v,p_mgr:MGR||null,p_dev:devName()})}))
   .then(function(){status("Synchronisé à "+nowT())}).catch(function(er){ks.forEach(function(k){if(k==="staff"&&String(er&&er.message).indexOf("gerant")>-1)return;dirty[k]=1});status("Hors ligne : sera synchronisé dès que possible")}).then(function(){syncing=false})}
 function poll(){if(!on()||document.hidden)return;persist();flushQ();pull(false).then(function(rows){if(merge(rows||[])){persist();render()}return flush().then(checkMgr)}).catch(function(){status("Hors ligne : sera synchronisé dès que possible")})}
 function startSync(first){if(!on()){status("Mode local : les données restent sur cet appareil.");return}
@@ -351,18 +454,18 @@ function reasonSel(p){if(p.s!=="a"&&p.s!=="l")return "";
   return '<label class="why">Motif <select data-note="'+p.id+'"><option value="">À préciser</option>'+WHY.map(function(w){return '<option'+(p.note===w?' selected':'')+'>'+w+'</option>'}).join("")+'</select></label>'}
 $("list").addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.note;if(!id)return;
   S.people.forEach(function(p){if(p.id===id){p.note=e.target.value;p.ts=Date.now()}});save();render()});
-function applyLock(r){document.body.classList.toggle("locked",r==="bad"||r==="locked");if(r==="ok")loadRates();setRole(r);showView(CUR,true);
+function applyLock(r){document.body.classList.toggle("locked",r==="bad"||r==="locked");if(r==="ok")loadRates();setRole(r);guardView();
   $("mgrMsg").textContent=r==="locked"?"Trop d’essais : réessayez dans 15 minutes.":r==="none"?"Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.":r==="ok"?"Mode gérant actif sur cet appareil.":"Liste verrouillée : seul le gérant peut ajouter ou retirer des employés."}
 function checkMgr(){if(!on()){$("mgrMsg").textContent="Le code gérant nécessite la synchronisation (voir « Synchronisation entre appareils »).";return Promise.resolve()}
   return api("bms_check",{p_shop:CFG.shop,p_mgr:MGR}).then(applyLock).catch(function(){})}
 $("mgrUnlock").onclick=function(){MGR=$("mgrCode").value;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";
   checkMgr().then(function(){if(document.body.classList.contains("locked"))$("mgrMsg").textContent="Code incorrect."})};
-$("mgrSet").onclick=function(){if(!on()){checkMgr();return}var old=$("mgrCode").value||MGR,nw=$("mgrNew").value;
+$("mgrSet").onclick=function(){if(!on()){checkMgr();return}var old=$("mgrCode").value||MGR,nw=$("mgrNew").value;if(nw.length<4){$("mgrMsg").textContent="Le nouveau code doit contenir au moins 4 caractères.";return}
   apiM("bms_mgr",{p_shop:CFG.shop,p_old:old,p_new:nw}).then(function(){MGR=nw;try{localStorage.setItem("bms-mgr",MGR)}catch(e){}$("mgrCode").value="";$("mgrNew").value="";return checkMgr()})
   .catch(function(){$("mgrMsg").textContent="Échec : saisissez d’abord le code gérant actuel dans le premier champ (4 caractères minimum pour le nouveau)."})};
 function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
 function ini(n){var w=n.trim().split(/\s+/);return ((w[0]||"")[0]||"").toUpperCase()+((w[1]||"")[0]||"").toUpperCase()}
-function tick(){var d=new Date();$("clock").textContent=d.toTimeString().slice(0,5);$("today").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+function tick(){var d=new Date();$("clock").textContent=d.toTimeString().slice(0,5);$("today").textContent=d.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long"})}
 tick();setInterval(tick,30000);
 function connected(){flushQ();var b=$("syncBox");if(b)b.open=false;$("cfgState").textContent="Cet appareil est connecté : vous n’aurez plus à saisir ces informations.";try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
 $("cfgLinkBtn").onclick=function(){var l=location.origin+location.pathname+"#cfg="+btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))),i=$("cfgLink");i.value=l;i.classList.remove("hide");i.select();
@@ -377,7 +480,7 @@ function waSend(txt){var q="?text="+encodeURIComponent(txt),b=$("waBtns");b.inne
   WA.forEach(function(n){var a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+n+q;a.textContent="Envoyer à +"+n;b.appendChild(a)});
   $("waMsg").textContent="Touchez chaque gérant pour envoyer le message."}
 $("waDay").onclick=function(){waSend(report())};
-$("waMonth").onclick=function(){var l=["Bilan "+$("month").value+" – "+(S.session||"BMS"),"Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];
+$("waMonth").onclick=function(){var l=[T("Bilan")+" "+$("month").value+" – "+(S.session||"BMS"),T("Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup")+(HAVE()?T(";Montant"):"")];
   stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});waSend(l.join("\n"))};
 function stats(){var L=S.people.filter(inSite),m=$("month").value,rows=L.map(function(p){return{id:p.id,n:p.n,p:0,l:0,a:0,u:0,h:0,o:0,cg:0,arch:!!p.arch}}),idx={};L.forEach(function(p,i){idx[p.id]=i});
   Object.keys(S.hist).forEach(function(d){if(d.indexOf(m)!==0)return;var day=S.hist[d];Object.keys(day).forEach(function(id){var i=idx[id];if(i!==undefined&&day[id][0]){rows[i][day[id][0]]++;if(day[id][0]==="a"&&(!day[id][3]||day[id][3]==="Sans motif"))rows[i].u++;var e=day[id];if(e[1]&&e[4]&&e[0]!=="a"){var dh=mins(e[4])-mins(e[1]);if(dh>0){var hh=dh/60;rows[i].h+=hh;rows[i].o+=Math.max(0,hh-(S.cfg.hrs||8))}}}})});
@@ -386,7 +489,7 @@ function stats(){var L=S.people.filter(inSite),m=$("month").value,rows=L.map(fun
     L.forEach(function(p,i){var en=dayD[p.id];if(en&&en[0])return;if(autoAbs(p,ds)){rows[i].a++;rows[i].u++}else if(onLeave(p,ds)&&workday(p,ds)&&ds>=(S.cfg.autoFrom||"9999"))rows[i].cg++})}
   return rows.filter(function(r){return !r.arch||r.p+r.l+r.a+r.cg>0}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")})}
 function renderStats(){var r=stats(),h="<tr><th>Employé</th><th>Présent</th><th>Retard</th><th>Absent</th><th>Sans motif</th><th>Congés</th><th>Heures</th><th>H. sup</th>"+(HAVE()?"<th>Montant</th>":"")+"</tr>";
-  r.forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+x.p+"</td><td>"+x.l+"</td><td>"+x.a+"</td><td>"+x.u+"</td><td>"+x.cg+"</td><td>"+x.h.toFixed(1)+"</td><td>"+x.o.toFixed(1)+"</td>"+(HAVE()?"<td>"+pay(x).toLocaleString("fr-FR")+"</td>":"")+"</tr>"});
+  r.forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+x.p+"</td><td>"+x.l+"</td><td>"+x.a+"</td><td>"+x.u+"</td><td>"+x.cg+"</td><td>"+x.h.toFixed(1)+"</td><td>"+x.o.toFixed(1)+"</td>"+(HAVE()?"<td>"+pay(x).toLocaleString(LOC())+"</td>":"")+"</tr>"});
   $("stats").innerHTML=r.length?h:"<tr><td>Aucun employé pour le moment.</td></tr>";renderChart()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -426,13 +529,13 @@ function render(){
 
 function report(){
   var P=S.people.filter(function(p){return !p.arch}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")});
-  var g=function(s){return P.filter(function(p){return p.s===s||(s==="a"&&!p.s&&autoAbs(p,S.date))}).map(function(p){return "  - "+p.n+(p.t&&p.s!=="a"?" ("+p.t+(p.out?" → "+p.out:"")+")":"")+(p.note?" – "+p.note:"")}).join("\n")||"  (aucun)"};
+  var g=function(s){return P.filter(function(p){return p.s===s||(s==="a"&&!p.s&&autoAbs(p,S.date))}).map(function(p){return "  - "+p.n+(p.t&&p.s!=="a"?" ("+p.t+(p.out?" → "+p.out:"")+")":"")+(p.note?" – "+T(p.note):"")}).join("\n")||"  "+T("(aucun)")};
   var un=P.filter(function(p){return !p.s&&!autoAbs(p,S.date)});
-  var parts=["Feuille de présence"+(S.session?" – "+S.session:""),"Date : "+(S.date||today()),"",
-    "Présents ("+P.filter(function(p){return p.s==="p"}).length+") :",g("p"),"",
-    "En retard ("+P.filter(function(p){return p.s==="l"}).length+") :",g("l"),"",
-    "Absents ("+P.filter(function(p){return p.s==="a"||(!p.s&&autoAbs(p,S.date))}).length+") :",g("a")];
-  if(un.length)parts.push("","Non pointés ("+un.length+") :",un.map(function(p){return "  - "+p.n}).join("\n"));
+  var parts=[T("Feuille de présence")+(S.session?" – "+S.session:""),T("Date :")+" "+(S.date||today()),"",
+    T("Présents")+" ("+P.filter(function(p){return p.s==="p"}).length+") :",g("p"),"",
+    T("En retard")+" ("+P.filter(function(p){return p.s==="l"}).length+") :",g("l"),"",
+    T("Absents")+" ("+P.filter(function(p){return p.s==="a"||(!p.s&&autoAbs(p,S.date))}).length+") :",g("a")];
+  if(un.length)parts.push("",T("Non pointés")+" ("+un.length+") :",un.map(function(p){return "  - "+p.n}).join("\n"));
   return parts.join("\n");
 }
 
@@ -447,7 +550,8 @@ $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");
   [].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});render()});
 $("search").addEventListener("input",render);
 $("allP").onclick=function(){S.people.forEach(function(p){if(!p.s){p.s="p";p.t=nowT();p.ts=Date.now()}});save();render()};
-$("clearS").onclick=function(){S.people.forEach(function(p){p.s="";p.t="";p.ts=Date.now();p.note="";p.out=""});save();render();$("msg").textContent="Pointage remis à zéro."};
+function doClear(){S.people.forEach(function(p){p.s="";p.t="";p.ts=Date.now();p.note="";p.out=""});save();render();$("msg").textContent="Pointage remis à zéro."};
+$("clearS").onclick=function(){askReset().then(function(ok){if(ok)doClear()})};
 $("delAll").onclick=function(){if(this.dataset.arm){S.people=[];save();render();this.textContent="Supprimer toute la liste";delete this.dataset.arm;$("msg").textContent="Liste supprimée."}
   else{this.dataset.arm=1;this.textContent="Confirmer la suppression";var b=this;setTimeout(function(){delete b.dataset.arm;b.textContent="Supprimer toute la liste"},4000)}};
 $("reportBtn").onclick=function(){var r=$("report");r.value=report();r.classList.remove("hide");$("copyRow").classList.remove("hide");r.focus();r.select()};
@@ -458,7 +562,7 @@ $("copyBtn").onclick=function(){var r=$("report");r.select();var ok=false;
 $("session").addEventListener("input",function(){S.session=this.value;save()});
 $("date").addEventListener("change",function(){if(!this.value)return;save();S.date=this.value;applyDate();$("month").value=S.date.slice(0,7);save();render();poll()});
 $("month").addEventListener("change",renderStats);
-$("csvBtn").onclick=function(){var l=["Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});
+$("csvBtn").onclick=function(){var l=[T("Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup")+(HAVE()?T(";Montant"):"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});
   var t=$("report");t.value=l.join("\n");t.classList.remove("hide");$("copyRow").classList.remove("hide");t.select();$("msg").textContent="Bilan de "+$("month").value+" prêt : copiez-le puis collez-le dans Excel."};
 $("bkBtn").onclick=function(){var b=$("backup");b.value=JSON.stringify(S);b.select();$("msg2").textContent="Sauvegarde créée : copiez ce texte et gardez-le en lieu sûr."};
 $("rsBtn").onclick=function(){try{var d=JSON.parse($("backup").value);if(!d||!Array.isArray(d.people))throw 0;S=d;S.hist=S.hist||{};S.date=today();applyDate();save();
@@ -477,13 +581,13 @@ function renderExtra(){var has=S.sites.length>0,ns=$("newSite"),sf=$("siteFilter
   var h='<option value="">Mon nom…</option>'+S.people.filter(function(p){return !p.arch}).sort(function(a,b){return a.n.localeCompare(b.n,"fr")}).map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join("");
   if(h!==lastP){var pn=$("pName"),cur=pn.value;pn.innerHTML=h;pn.value=cur;lastP=h}
   $("punchBox").classList.toggle("hide",!on());
-  document.body.classList.toggle("strict",!!(S.cfg&&S.cfg.strict));document.body.classList.toggle("pastlock",document.body.classList.contains("locked")&&S.date!==today());renderLeaves();$("punchOff").classList.toggle("hide",on())}
+  document.body.classList.toggle("strict",!!(S.cfg&&S.cfg.strict));document.body.classList.toggle("pastlock",document.body.classList.contains("locked")&&S.date!==today());renderLeaves();$("punchOff").classList.toggle("hide",on());$("rstOld").classList.toggle("hide",!rstHash())}
 $("siteFilter").onchange=function(){siteF=this.value;render()};
 function getPos(){return new Promise(function(res){if(!navigator.geolocation)return res(null);
   navigator.geolocation.getCurrentPosition(function(p){res({lat:p.coords.latitude,lng:p.coords.longitude})},function(){res(null)},{enableHighAccuracy:true,timeout:10000,maximumAge:20000})})}
 
 $("mgrTable").addEventListener("change",function(e){var t=e.target;if(t.dataset.site!==undefined){S.people.forEach(function(p){if(p.id===t.dataset.site)p.site=t.value});save();render()}});
-$("mgrTable").addEventListener("input",function(e){var t=e.target;if(t.dataset.rate!==undefined)RATES[t.dataset.rate]=+t.value||0});
+$("mgrTable").addEventListener("input",function(e){var t=e.target;if(t.dataset.rate!==undefined){RATES[t.dataset.rate]=+t.value||0;saveRates()}});
 $("mgrTable").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.pin)genPins([b.dataset.pin])});
 function rnd6(){var a=new Uint32Array(1);crypto.getRandomValues(a);return String(100000+a[0]%900000)}
 function genPins(ids){var m={};ids.forEach(function(id){m[id]=rnd6()});
@@ -498,23 +602,23 @@ function setGeo(on_){var m=$("payMsg");m.textContent="Localisation en cours…";
     return apiM("bms_setgeo",{p_shop:CFG.shop,p_mgr:MGR,p_site:$("geoSite").value||"_",p_lat:pos?pos.lat:0,p_lng:pos?pos.lng:0,p_r:r}).then(function(){m.textContent=on_?"Zone enregistrée (rayon "+r+" m) : les pointages hors zone seront refusés.":"Zone désactivée pour ce site."})})
   .catch(function(){m.textContent="Échec : code gérant requis."})}
 $("geoBtn").onclick=function(){setGeo(true)};$("geoOff").onclick=function(){setGeo(false)};
-var DEV="";try{DEV=localStorage.getItem("bms-dev")||""}catch(e){}if(!DEV){DEV="Appareil "+Math.random().toString(36).slice(2,6);try{localStorage.setItem("bms-dev",DEV)}catch(e){}}
-var LEAVES=[],FICHES={},pendingPhoto="",Q=[];try{Q=JSON.parse(localStorage.getItem("bms-q")||"[]")}catch(e){}
+function devName(){return MGR?"gérant":"appareil employé"}
+var LEAVES=[],FICHES={},Q=[];try{Q=JSON.parse(localStorage.getItem("bms-q")||"[]")}catch(e){}
 function pad(n){return String(n).padStart(2,"0")}
 function workday(p,day){var wd=new Date(day+"T12:00:00").getDay(),dd=(p.days&&p.days.length)?p.days:(S.cfg.days||[1,2,3,4,5,6]);return dd.indexOf(wd)>-1&&(S.hol||[]).indexOf(day)<0}
 function onLeave(p,day){return LEAVES.some(function(l){return l.e===p.id&&l.st==="ok"&&l.from<=day&&day<=l.to})}
 function pastDay(p,day){var t=today();if(day<t)return true;if(day>t)return false;return nowT()>(p.end||S.cfg.end||"17:00")}
 function autoAbs(p,day){return !p.arch&&day>=(S.cfg.autoFrom||"9999")&&(!p.since||day>=p.since)&&workday(p,day)&&!onLeave(p,day)&&pastDay(p,day)}
 function autoChips(p){if(p.s)return "";if(autoAbs(p,S.date))return '<span class="auto">Absent (non pointé)</span>';if(onLeave(p,S.date)&&workday(p,S.date))return '<span class="auto lv">En congé</span>';return ""}
-function pay(x){var r=RATES[x.id]||0;return Math.round((x.h-x.o)*r+x.o*r*(S.cfg.otx||1.25))}
+function pay(x){return Math.round(x.h*(RATES[x.id]||0))}
 function renderChart(){var m=$("month").value;if(!m)return;var last=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate(),L=S.people.filter(inSite),act=L.filter(function(x){return !x.arch}),tot=Math.max(1,act.length),t0=today(),h="";
   for(var d=1;d<=last;d++){var ds=m+"-"+pad(d),day=S.hist[ds]||{},p=0,l=0,a=0;
     act.forEach(function(x){var e=day[x.id];if(e&&e[0]==="p")p++;else if(e&&e[0]==="l")l++;else if(e&&e[0]==="a")a++;else if(ds<=t0&&autoAbs(x,ds))a++});
     h+='<div class="col" title="'+ds+' : '+p+' présents, '+l+' retards, '+a+' absents"><div class="stack"><i style="display:block;height:'+(p/tot*100)+'%;background:var(--pres)"></i><i style="display:block;height:'+(l/tot*100)+'%;background:var(--late)"></i><i style="display:block;height:'+(a/tot*100)+'%;background:var(--abs)"></i></div><small>'+d+'</small></div>'}
   $("chart").innerHTML=h}
-function csvAll(){var l=["Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup"+(HAVE()?";Montant":"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});return l.join("\n")}
+function csvAll(){var l=[T("Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup")+(HAVE()?T(";Montant"):"")];stats().forEach(function(r){l.push([r.n,r.p,r.l,r.a,r.u,r.cg,r.h.toFixed(1),r.o.toFixed(1)].concat(HAVE()?[pay(r)]:[]).join(";"))});return l.join("\n")}
 $("dlBtn").onclick=function(){var b=new Blob(["\ufeff"+csvAll()],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="presence-"+$("month").value+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)};
-$("prBtn").onclick=function(){document.body.classList.add("pm");$("ptitle").textContent="Bilan "+$("month").value+" – "+(S.session||"BMS");window.print();setTimeout(function(){document.body.classList.remove("pm")},800)};
+$("prBtn").onclick=function(){document.body.classList.add("pm");$("ptitle").textContent=T("Bilan")+" "+$("month").value+" – "+(S.session||"BMS");window.print();setTimeout(function(){document.body.classList.remove("pm")},800)};
 function qsave(){try{localStorage.setItem("bms-q",JSON.stringify(Q))}catch(e){}}
 function pErr(r){var c=(r&&r.err)||r;
   if(c==="pin")return "Code personnel incorrect.";if(c==="locked")return "Trop d’essais : réessayez dans 15 minutes.";
@@ -523,18 +627,15 @@ function pErr(r){var c=(r&&r.err)||r;
   if(c==="noin")return "Aucune arrivée enregistrée aujourd’hui.";return "Pointage impossible."}
 function flushQ(){if(!Q.length||!on())return;api("bms_punch",Q[0]).then(function(r){Q.shift();qsave();$("pMsg").textContent=r&&r.err?"Un pointage hors ligne a été refusé : "+pErr(r):"Pointage hors ligne envoyé.";poll();flushQ()}).catch(function(e){if(!(e instanceof TypeError)){Q.shift();qsave()}})}
 window.addEventListener("online",flushQ);
-function readPhoto(f){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=function(){res("")};im.src=fr.result};fr.onerror=function(){res("")};fr.readAsDataURL(f)})}
-$("pPhoto").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;readPhoto(f).then(function(d){pendingPhoto=d;punch("in")})};
 try{$("pConsent").checked=localStorage.getItem("bms-consent")==="1"}catch(e){}
 $("pConsent").onchange=function(){try{localStorage.setItem("bms-consent",this.checked?"1":"0")}catch(e){}};
 function punch(kind){var id=$("pName").value,pin=$("pPin").value,m=$("pMsg");
   if(!$("pConsent").checked){m.textContent="Cochez d’abord l’autorisation ci-dessus.";return}
   if(!id||!pin){m.textContent="Choisissez votre nom et saisissez votre code.";return}
-  if(kind==="in"&&S.cfg.selfie&&!pendingPhoto){m.textContent="Prenez un selfie pour valider l’arrivée.";$("pPhoto").click();return}
   var pr=S.people.filter(function(p){return p.id===id})[0]||{};m.textContent="Pointage en cours…";
-  getPos().then(function(pos){var body={p_shop:CFG.shop,p_emp:id,p_pin:pin,p_kind:kind,p_lat:pos?pos.lat:null,p_lng:pos?pos.lng:null,p_site:pr.site||"_",p_photo:kind==="in"&&pendingPhoto?pendingPhoto:null};
+  getPos().then(function(pos){var body={p_shop:CFG.shop,p_emp:id,p_pin:pin,p_kind:kind,p_lat:pos?pos.lat:null,p_lng:pos?pos.lng:null,p_site:pr.site||"_"};
     return api("bms_punch",body).catch(function(e){if(e instanceof TypeError){body.p_at=Date.now();Q.push(body);qsave();return {queued:true}}throw e})})
-  .then(function(r){pendingPhoto="";$("pPin").value="";
+  .then(function(r){$("pPin").value="";
     if(r.queued){m.textContent="Pas de réseau : pointage gardé sur le téléphone, il sera envoyé dès le retour de la connexion.";return}
     if(r.err){m.textContent=pErr(r);return}
     m.textContent=kind==="in"?(r.dup?"Arrivée déjà enregistrée à "+r.time+".":(r.status==="l"?"Arrivée enregistrée à "+r.time+" (en retard).":"Arrivée enregistrée à "+r.time+". Bonne journée !")):"Départ enregistré à "+r.time+". À demain !";poll()})
@@ -553,12 +654,17 @@ $("lvBtn").onclick=function(){var id=$("pName").value,pin=$("pPin").value,m=$("p
   apiM("bms_leave_req",{p_shop:CFG.shop,p_emp:id,p_pin:pin,p_from:$("lvFrom").value,p_to:$("lvTo").value,p_type:$("lvType").value,p_reason:$("lvWhy").value})
   .then(function(){$("pPin").value="";m.textContent="Demande envoyée : le gérant doit l’accepter.";poll()})
   .catch(function(e){m.textContent=e.message==="pin"?"Code personnel incorrect.":e.message==="locked"?"Trop d’essais : réessayez plus tard.":e.message==="dates"?"Dates invalides.":"Demande impossible."})};
+var RATES_OK=false,FICHES_OK=false,saveT=null,fails=0;
 function loadRates(){if(!on()||!MGR)return;
-  apiM("bms_getrates",{p_shop:CFG.shop,p_mgr:MGR}).then(function(x){RATES=x||{};return apiM("bms_privget",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches"})}).then(function(f){FICHES=f||{};renderStats();renderMgr(true)}).catch(function(){})}
+  apiM("bms_getrates",{p_shop:CFG.shop,p_mgr:MGR}).then(function(x){RATES=x||{};RATES_OK=true;return apiM("bms_privget",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches"})})
+  .then(function(f){FICHES=f||{};FICHES_OK=true;if(FICHES._reset){try{localStorage.setItem("bms-rst",FICHES._reset)}catch(e){}}else{var l=rstHash();if(l){FICHES._reset=l;saveRates(true)}}renderStats();renderMgr(true)}).catch(function(){})}
+function saveRates(now){if(!on()||!MGR||!RATES_OK||!FICHES_OK)return;clearTimeout(saveT);
+  saveT=setTimeout(function(){apiM("bms_setrates",{p_shop:CFG.shop,p_mgr:MGR,p_v:RATES}).then(function(){return apiM("bms_privset",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches",p_v:FICHES})})
+    .then(function(){$("payMsg").textContent="Enregistré automatiquement ✓";renderStats()}).catch(function(){$("payMsg").textContent="Enregistrement impossible : vérifiez la connexion et le code gérant."})},now?0:900)}
 var DAYS={"":"Par défaut","1,2,3,4,5":"Lun–Ven","1,2,3,4,5,6":"Lun–Sam","0,1,2,3,4,5,6":"7j/7"};
 function renderMgr(force){var pb=$("payBox");if(!force&&pb.contains(document.activeElement)&&document.activeElement!==document.body)return;
-  var c=S.cfg;$("cfgStart").value=c.start;$("cfgTol").value=c.tol;$("cfgEnd").value=c.end;$("cfgStrict").checked=!!c.strict;$("cfgSelfie").checked=!!c.selfie;
-  $("cfgSites").value=S.sites.join(", ");$("cfgHrs").value=c.hrs||8;$("cfgOtx").value=c.otx||1.25;$("cfgDays").value=(c.days||[1,2,3,4,5,6]).join(",");$("cfgHol").value=(S.hol||[]).join(", ");$("cfgDev").value=DEV;
+  var c=S.cfg;$("cfgStart").value=c.start;$("cfgTol").value=c.tol;$("cfgEnd").value=c.end;$("cfgStrict").checked=!!c.strict;
+  $("cfgSites").value=S.sites.join(", ");$("cfgHrs").value=c.hrs||8;$("cfgDays").value=(c.days||[1,2,3,4,5,6]).join(",");$("cfgHol").value=(S.hol||[]).join(", ");
   $("geoSite").innerHTML='<option value="">Site unique</option>'+S.sites.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");
   var h="<tr><th>Employé</th><th>Site</th><th>Poste</th><th>Téléphone</th><th>Taux/h</th><th>Début</th><th>Fin</th><th>Jours</th><th>Code</th><th></th></tr>";
   S.people.slice().sort(function(a,b){return a.n.localeCompare(b.n,"fr")}).forEach(function(p){var f=FICHES[p.id]||{},dk=(p.days||[]).join(",");
@@ -567,42 +673,144 @@ function renderMgr(force){var pb=$("payBox");if(!force&&pb.contains(document.act
     +'<td><input type="number" min="0" data-rate="'+p.id+'" value="'+(RATES[p.id]||"")+'" style="width:80px"></td>'
     +'<td><input type="time" data-start="'+p.id+'" value="'+(p.start||"")+'"></td><td><input type="time" data-end="'+p.id+'" value="'+(p.end||"")+'"></td>'
     +'<td><select data-days="'+p.id+'">'+Object.keys(DAYS).map(function(k){return '<option value="'+k+'"'+(k===dk?' selected':'')+'>'+DAYS[k]+'</option>'}).join("")+'</select></td>'
-    +'<td>'+(PINS[p.id]||"")+' <button type="button" data-pin="'+p.id+'">Nouveau</button></td><td><button type="button" data-arch="'+p.id+'">'+(p.arch?"Réactiver":"Archiver")+'</button></td></tr>'});
+    +'<td>'+(PINS[p.id]||"")+' <button type="button" data-pin="'+p.id+'">Nouveau</button>'+(PINS[p.id]?' <button type="button" class="main" data-wa="'+p.id+'">WhatsApp</button>':'')+'</td><td><button type="button" data-arch="'+p.id+'">'+(p.arch?"Réactiver":"Archiver")+'</button></td></tr>'});
   $("mgrTable").innerHTML=h}
 $("mgrTable").addEventListener("change",function(e){var t=e.target,id=t.dataset.start||t.dataset.end||t.dataset.days;if(!id)return;
   S.people.forEach(function(p){if(p.id!==id)return;if(t.dataset.start)p.start=t.value;if(t.dataset.end)p.end=t.value;if(t.dataset.days!==undefined)p.days=t.value?t.value.split(",").map(Number):[]});save();render()});
-$("mgrTable").addEventListener("input",function(e){var t=e.target,id=t.dataset.job||t.dataset.tel;if(!id)return;FICHES[id]=FICHES[id]||{};if(t.dataset.job)FICHES[id].job=t.value;else FICHES[id].tel=t.value});
+$("mgrTable").addEventListener("input",function(e){var t=e.target,id=t.dataset.job||t.dataset.tel;if(!id)return;FICHES[id]=FICHES[id]||{};if(t.dataset.job)FICHES[id].job=t.value;else FICHES[id].tel=t.value;saveRates()});
 $("mgrTable").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.arch)return;S.people.forEach(function(p){if(p.id===b.dataset.arch)p.arch=!p.arch});save();render();renderMgr(true)});
-$("rateSave").onclick=function(){apiM("bms_setrates",{p_shop:CFG.shop,p_mgr:MGR,p_v:RATES}).then(function(){return apiM("bms_privset",{p_shop:CFG.shop,p_mgr:MGR,p_k:"fiches",p_v:FICHES})}).then(function(){$("payMsg").textContent="Taux et fiches enregistrés.";renderStats()}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
-$("cfgSave").onclick=function(){var c=S.cfg;c.start=$("cfgStart").value||"08:00";c.tol=Math.max(0,parseInt($("cfgTol").value,10)||0);c.end=$("cfgEnd").value||"17:00";c.strict=$("cfgStrict").checked;c.selfie=$("cfgSelfie").checked;
-  c.hrs=Math.max(1,+$("cfgHrs").value||8);c.otx=Math.max(1,+$("cfgOtx").value||1.25);c.days=$("cfgDays").value.split(",").map(Number);
+$("cfgSave").onclick=function(){var c=S.cfg;c.start=$("cfgStart").value||"08:00";c.tol=Math.max(0,parseInt($("cfgTol").value,10)||0);c.end=$("cfgEnd").value||"17:00";c.strict=$("cfgStrict").checked;
+  c.hrs=Math.max(1,+$("cfgHrs").value||8);c.days=$("cfgDays").value.split(",").map(Number);
   S.hol=$("cfgHol").value.split(/[,\s]+/).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)});
   S.sites=$("cfgSites").value.split(",").map(function(x){return x.trim()}).filter(Boolean);
-  var dn=$("cfgDev").value.trim();if(dn){DEV=dn;try{localStorage.setItem("bms-dev",DEV)}catch(e){}}
   save();render();renderMgr(true);$("payMsg").textContent="Paramètres enregistrés."};
-$("photoBtn").onclick=function(){apiM("bms_getphotos",{p_shop:CFG.shop,p_mgr:MGR,p_day:S.date}).then(function(r){var h="";
-  Object.keys(r).forEach(function(id){var p=S.people.filter(function(x){return x.id===id})[0]||{n:id};if(String(r[id]).indexOf("data:image/jpeg;base64,")===0)h+='<figure class="ph"><img src="'+r[id]+'" alt="Selfie de '+esc(p.n)+'"><figcaption>'+esc(p.n)+'</figcaption></figure>'});
-  $("photoGal").innerHTML=h||'<p class="msg">Aucune photo ce jour.</p>'}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
 $("logBtn").onclick=function(){apiM("bms_getlog",{p_shop:CFG.shop,p_mgr:MGR,p_n:100}).then(function(rows){var nm={};S.people.forEach(function(p){nm[p.id]=p.n});
-  var t=rows.map(function(r){var w=String(r.who||"").replace(/employé (\S+)/,function(_,i){return "employé "+(nm[i]||i)}),d=String(r.detail||"").replace(/^emp:(\S+)/,function(_,i){return nm[i]||i});return new Date(r.at).toLocaleString("fr-FR")+" – "+w+" – "+r.act+(d?" – "+d:"")}).join("\n");
+  var t=rows.map(function(r){var w=String(r.who||"").replace(/employé (\S+)/,function(_,i){return "employé "+(nm[i]||i)}),d=String(r.detail||"").replace(/^emp:(\S+)/,function(_,i){return nm[i]||i});return new Date(r.at).toLocaleString(LOC())+" – "+w+" – "+r.act+(d?" – "+d:"")}).join("\n");
   var a=$("logBox");a.value=t||"Journal vide.";a.classList.remove("hide")}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
-$("purgeBtn").onclick=function(){if($("purgeTxt").value!=="SUPPRIMER"){$("payMsg").textContent="Tapez SUPPRIMER dans le champ pour confirmer.";return}
-  apiM("bms_purge",{p_shop:CFG.shop,p_mgr:MGR,p_confirm:"SUPPRIMER"}).then(function(){$("purgeTxt").value="";$("payMsg").textContent="Données supprimées sur le serveur. Chaque appareil garde une copie locale : supprimez l’application pour l’effacer."}).catch(function(){$("payMsg").textContent="Échec : code gérant requis."})};
-var CUR="jour",MGRV={equipe:1,bilan:1,paie:1},VT={pointage:"Pointage",jour:"Aujourd’hui",equipe:"Équipe",bilan:"Bilan et rapports",paie:"Horaires et paie",gerant:"Accès gérant",infos:"Connexion et infos"};
-function closeMenu(){$("drawer").classList.remove("open");$("scrim").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false")}
-function openMenu(){$("drawer").classList.add("open");$("scrim").classList.add("open");$("menuBtn").setAttribute("aria-expanded","true");setTimeout(function(){$("menuClose").focus()},60)}
-function showView(v,keep){if(!VT[v])v="jour";if(MGRV[v]&&document.body.classList.contains("locked"))v="gerant";CUR=v;
+var PREF={lang:"fr",theme:"auto",dim:100,fs:100,accent:"vert",motion:false};
+function LOC(){return (typeof PREF!=="undefined"&&PREF&&PREF.lang==="en")?"en-GB":"fr-FR"}
+function prefsLoad(){try{Object.assign(PREF,JSON.parse(localStorage.getItem("bms-prefs")||"{}"))}catch(e){}}
+function prefsSave(){try{localStorage.setItem("bms-prefs",JSON.stringify(PREF))}catch(e){}}
+function pressed(id,attr,val){[].forEach.call($(id).querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(b.dataset[attr]===String(val)))})}
+function applyPrefs(){var r=document.documentElement;if(PREF.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",PREF.theme);
+  r.setAttribute("data-accent",PREF.accent);r.style.fontSize=PREF.fs+"%";r.classList.toggle("calm",!!PREF.motion);r.lang=PREF.lang;
+  $("dim").style.opacity=String((100-PREF.dim)/100);$("dimVal").textContent=PREF.dim+" %";$("setDim").value=PREF.dim;$("setMotion").checked=!!PREF.motion;
+  pressed("setLang","lang",PREF.lang);pressed("setTheme","theme",PREF.theme);pressed("setFs","fs",PREF.fs);pressed("setAcc","accent",PREF.accent);
+  if(typeof applyLang==="function")applyLang();tick()}
+function setPref(k,v){PREF[k]=v;prefsSave();applyPrefs()}
+$("setLang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setPref("lang",b.dataset.lang)});
+$("setTheme").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setPref("theme",b.dataset.theme)});
+$("setFs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setPref("fs",+b.dataset.fs)});
+$("setAcc").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setPref("accent",b.dataset.accent)});
+$("setDim").addEventListener("input",function(){setPref("dim",+this.value)});
+$("setMotion").addEventListener("change",function(){setPref("motion",this.checked)});
+$("setReset").onclick=function(){PREF={lang:PREF.lang,theme:"auto",dim:100,fs:100,accent:"vert",motion:false};prefsSave();applyPrefs()};
+var ROLE="",HOME_IDX=0,CUR="jour",IDX=0,menuOpen=false,MGRV={equipe:1,bilan:1,paie:1},VT={pointage:1,jour:1,equipe:1,bilan:1,paie:1,gerant:1,infos:1,reglages:1};
+function isLocked(){return document.body.classList.contains("locked")}
+function homeView(){return on()?"pointage":"jour"}
+function paint(v){CUR=v;
   [].forEach.call(document.querySelectorAll(".view"),function(x){x.classList.toggle("hide",x.dataset.view!==v)});
   [].forEach.call(document.querySelectorAll("[data-v]"),function(b){var on=b.dataset.v===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  $("whereLbl").textContent=VT[v];$("hero").classList.toggle("hide",v!=="jour"&&v!=="pointage");closeMenu();
-  if(!keep){try{localStorage.setItem("bms-view",v)}catch(e){}window.scrollTo(0,0)}
-  var a=document.querySelector("#nav [data-v].on");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
-function setRole(r){var t=r==="ok"?"Gérant connecté":r==="none"?"Sans code gérant":"Employé";[].forEach.call(document.querySelectorAll(".role"),function(x){x.textContent=t;x.classList.toggle("warn",r==="none")})}
-$("menuBtn").onclick=openMenu;$("menuClose").onclick=function(){closeMenu();$("menuBtn").focus()};$("scrim").onclick=closeMenu;
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("drawer").classList.contains("open")){closeMenu();$("menuBtn").focus()}});
-document.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(b)showView(b.dataset.v)});
-load();S.hist=S.hist||{};S.hol=S.hol||[];S.sites=S.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8,otx:1.25,selfie:false},S.cfg||{});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
-$("session").value=S.session||"";$("date").value=S.date;render();cfgLoad();fillCfg();startSync(true);var sv="";try{sv=localStorage.getItem("bms-view")||""}catch(e){}showView(sv||(on()?"pointage":"jour"),true);
+  document.body.classList.toggle("athome",v===homeView()&&IDX===0);try{localStorage.setItem("bms-view",v)}catch(e){}}
+function navFocus(){var a=document.querySelector("#nav [data-v].on");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
+function showView(v){if(!VT[v])v=homeView();if(MGRV[v]&&isLocked())v="gerant";closeMenuUI();
+  if(v===CUR){window.scrollTo(0,0);return}
+  IDX++;try{history.pushState({v:v,i:IDX},"")}catch(e){}paint(v);window.scrollTo(0,0);navFocus()}
+function goBack(){if(IDX>0)history.back();else showView(homeView())}
+function exitView(){showView(homeView())}
+function guardView(){if(MGRV[CUR]&&isLocked())paint("gerant")}
+function initView(sv){var v=VT[sv]?sv:homeView();if(MGRV[v]&&isLocked())v="gerant";IDX=0;try{history.replaceState({v:v,i:0},"")}catch(e){}paint(v);navFocus()}
+window.addEventListener("popstate",function(e){closeMenuUI();var st=e.state;if(st&&st.v){IDX=st.i||0;var v=st.v;if(MGRV[v]&&isLocked())v="gerant";paint(v)}else{IDX=0;paint(homeView())}window.scrollTo(0,0);navFocus()});
+function openMenuUI(){menuOpen=true;$("drawer").classList.add("open");$("scrim").classList.add("open");$("menuBtn").setAttribute("aria-expanded","true");document.body.classList.add("noscroll");setTimeout(function(){$("menuClose").focus()},60)}
+function closeMenuUI(){if(!menuOpen)return;menuOpen=false;$("drawer").classList.remove("open");$("scrim").classList.remove("open");$("menuBtn").setAttribute("aria-expanded","false");document.body.classList.remove("noscroll")}
+function setRole(r){ROLE=r;var t=r==="ok"?"Gérant connecté":r==="none"?"Sans code gérant":"Employé";[].forEach.call(document.querySelectorAll(".role"),function(x){x.textContent=t;x.classList.toggle("warn",r==="none")})}
+$("menuBtn").onclick=function(){if(menuOpen)closeMenuUI();else openMenuUI()};
+$("menuClose").onclick=function(){closeMenuUI();$("menuBtn").focus()};$("scrim").onclick=closeMenuUI;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menuOpen&&$("dlg").hidden){closeMenuUI();$("menuBtn").focus()}});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-v],[data-back],[data-exit]");if(!b)return;
+  if(b.hasAttribute("data-back"))goBack();else if(b.hasAttribute("data-exit"))exitView();else showView(b.dataset.v)});
+window.addEventListener("scroll",function(){document.body.classList.toggle("scrolled",window.scrollY>70)},{passive:true});
+function askCode(title,msg,opt){opt=opt||{};return new Promise(function(res){var d=$("dlg"),i=$("dlgIn");$("dlgT").textContent=title;$("dlgM").textContent=msg;$("dlgE").textContent=opt.err||"";i.value="";i.classList.toggle("hide",!!opt.noInput);
+  $("dlgOk").textContent=opt.ok||"Confirmer";$("dlgNo").classList.toggle("hide",!!opt.noCancel);d.hidden=false;document.body.classList.add("noscroll");
+  function done(v){d.hidden=true;if(!menuOpen)document.body.classList.remove("noscroll");$("dlgOk").onclick=$("dlgNo").onclick=null;d.onkeydown=null;res(v)}
+  $("dlgOk").onclick=function(){done(opt.noInput?"":i.value)};$("dlgNo").onclick=function(){done(null)};
+  d.onkeydown=function(ev){if(ev.key==="Enter"&&!opt.noInput){ev.preventDefault();done(i.value)}if(ev.key==="Escape"){ev.preventDefault();done(null)}};
+  setTimeout(function(){(opt.noInput?$("dlgOk"):i).focus()},30)})}
+var RSTSALT="bms-rst|";
+function sha(t){if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")});
+  var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return Promise.resolve("f"+(4294967296*(2097151&h2)+(h1>>>0)).toString(16))}
+function rstHash(){var l="";try{l=localStorage.getItem("bms-rst")||""}catch(e){}return (FICHES&&FICHES._reset)||l}
+function askReset(){return new Promise(function(res){var h=rstHash();
+  if(!h){askCode("Code de remise à zéro","Aucun code n’est défini. Définissez-le dans l’onglet Accès, rubrique « Code de remise à zéro ».",{noInput:true,ok:"Aller à Accès"}).then(function(v){if(v!==null)showView("gerant");res(false)});return}
+  var lock=0;try{lock=+localStorage.getItem("bms-rst-lock")||0}catch(e){}
+  if(Date.now()<lock){askCode("Trop d’essais","Le code est bloqué quelques minutes. Réessayez plus tard.",{noInput:true,noCancel:true,ok:"OK"}).then(function(){res(false)});return}
+  (function loop(err){askCode("Remettre à zéro","Saisissez le code de remise à zéro pour effacer les pointages du jour.",{err:err}).then(function(v){if(v===null)return res(false);
+    sha(RSTSALT+v).then(function(x){if(x===h){fails=0;res(true);return}fails++;
+      if(fails>=5){fails=0;try{localStorage.setItem("bms-rst-lock",String(Date.now()+300000))}catch(e){}askCode("Trop d’essais","Le code est bloqué pendant 5 minutes.",{noInput:true,noCancel:true,ok:"OK"}).then(function(){res(false)})}
+      else loop("Code incorrect ("+fails+"/5).")})})})("")})}
+$("rstSet").onclick=function(){var nw=$("rstNew").value,old=$("rstOld").value,m=$("rstMsg"),cur=rstHash();
+  if(nw.length<4){m.textContent="Le code doit contenir au moins 4 caractères.";return}
+  (cur?sha(RSTSALT+old).then(function(h){if(h!==cur)throw 0}):Promise.resolve()).then(function(){return sha(RSTSALT+nw)})
+  .then(function(h){try{localStorage.setItem("bms-rst",h)}catch(e){}FICHES._reset=h;$("rstNew").value="";$("rstOld").value="";m.textContent="Code de remise à zéro enregistré.";saveRates(true);$("rstOld").classList.remove("hide")})
+  .catch(function(){m.textContent="Code actuel incorrect."})};
+var FR2EN={"Menu": "Menu", "Présence du personnel": "Staff attendance", "Mode local": "Local mode", "Employé": "Employee", "Pointage": "Check-in", "Aujourd’hui": "Today", "Infos": "Info", "Gérant": "Manager", "Accès": "Access", "Équipe": "Team", "Bilan": "Summary", "Paie": "Payroll", "Pointage individuel": "Personal check-in", "Cet appareil n’est pas encore connecté à la base en ligne. Ouvrez « Connexion et infos » pour le connecter (une seule fois).": "This device is not connected to the online database yet. Open “Connection and info” to connect it (only once).", "Aller à la connexion": "Go to connection", "Pointer ma présence": "Check in / out", "J’accepte que mon heure d’arrivée et de départ, et ma position (vérifiée mais non conservée), soient enregistrées pour le suivi de présence.": "I agree that my arrival and departure times, and my location (checked but not stored), are recorded for attendance tracking.", "Arrivée": "Arrival", "Départ": "Departure", "Si le gérant a activé la zone de travail, votre téléphone doit être sur place avec la localisation activée. Sans réseau, le pointage est gardé sur le téléphone puis envoyé automatiquement.": "If the manager enabled the work zone, your phone must be on site with location turned on. Without network, your check-in is kept on the phone and sent automatically.", "Demander un congé": "Request leave", "Du": "From", "Au": "To", "Congé": "Leave", "Maladie": "Sick", "Permission": "Permission", "Autre": "Other", "Envoyer la demande": "Send request", "Taux de présence": "Attendance rate", "Présents": "Present", "Absents": "Absent", "En retard": "Late", "Tous présents": "All present", "Remettre à zéro": "Reset", "Tous": "All", "Non pointés": "Not checked in", "Ajouter des employés": "Add employees", "Ajouter": "Add", "Ajouter tous les employés d’un coup": "Add all employees at once", "Un nom par ligne.": "One name per line.", "Importer la liste": "Import list", "Supprimer toute la liste": "Delete the whole list", "Bilan et rapports": "Summary and reports", "Rapport du jour": "Daily report", "Générer le rapport": "Generate report", "Copier le rapport": "Copy report", "Bilan du mois": "Monthly summary", "Copier le CSV": "Copy CSV", "Télécharger (Excel)": "Download (Excel)", "Imprimer / PDF": "Print / PDF", "Envoi WhatsApp aux gérants": "Send to managers on WhatsApp", "Numéros avec l’indicatif du pays, sans « + » ni espaces (ex. 221771234567). Plusieurs numéros : séparez-les par une virgule. Ils restent enregistrés sur cet appareil.": "Numbers with country code, without “+” or spaces (e.g. 221771234567). Several numbers: separate them with a comma. They stay saved on this device.", "Enregistrer": "Save", "Envoyer le rapport du jour": "Send daily report", "Envoyer le bilan du mois (CSV)": "Send monthly summary (CSV)", "WhatsApp s’ouvre avec le message déjà écrit : il suffit d’appuyer sur Envoyer.": "WhatsApp opens with the message already written: just tap Send.", "Horaires et paie": "Hours and payroll", "Horaires, sites, paie et codes employés": "Hours, sites, payroll and employee codes", "Réservé au gérant : définissez d’abord un code gérant puis déverrouillez-le (section « Espace gérant »).": "Manager only: first set a manager code, then unlock it (“Manager area” section).", "Ouverture": "Opening", "Tolérance (min)": "Tolerance (min)", "Fermeture": "Closing", "Pointage individuel obligatoire : les employés ne peuvent plus pointer à la place des autres": "Personal check-in required: employees can no longer check in for others", "Jours travaillés": "Working days", "Lun–Sam": "Mon–Sat", "Lun–Ven": "Mon–Fri", "7j/7": "7 days", "Heures normales/jour": "Normal hours/day", "Rayon": "Radius", "m": "m", "Définir la zone ici": "Set zone here", "Désactiver la zone": "Disable zone", "Demandes de congé": "Leave requests", "Journal des modifications": "Change log", "Créer les codes de tous": "Create everyone’s codes", "Copier les codes": "Copy codes", "Joindre le lien de connexion de l’appareil (contient le code boutique : à réserver aux employés)": "Attach the device connection link (contains the shop code: for employees only)", "Accès gérant": "Manager access", "Espace gérant": "Manager area", "Réservé au gérant. Saisissez le code gérant pour afficher les onglets Équipe, Bilan et Paie. Sans code défini, ces onglets sont visibles par tous : définissez-en un.": "Manager only. Enter the manager code to show the Team, Summary and Payroll tabs. Without a code, these tabs are visible to everyone: set one.", "Le code gérant empêche les employés d’ajouter ou de retirer des personnes.": "The manager code stops employees from adding or removing people.", "Déverrouiller": "Unlock", "Enregistrer le code": "Save code", "Code de remise à zéro": "Reset code", "Ce code, que vous choisissez vous-même, sera demandé avant chaque « Remettre à zéro » de la liste du jour (4 caractères minimum).": "This code, which you choose yourself, will be asked before each “Reset” of today’s list (at least 4 characters).", "Sauvegarde et restauration": "Backup and restore", "Les données restent sur cet appareil. Créez une sauvegarde pour les garder ailleurs ou les retrouver sur un autre téléphone.": "Data stays on this device. Create a backup to keep it elsewhere or restore it on another phone.", "Créer la sauvegarde": "Create backup", "Restaurer depuis le texte": "Restore from text", "Connexion et informations": "Connection and information", "Synchronisation entre appareils": "Sync between devices", "Renseignez les 3 informations de votre base en ligne (voir le fichier LISEZMOI). Le code boutique sert de mot de passe : gardez-le secret.": "Enter the 3 details of your online database (see the README file). The shop code works as a password: keep it secret.", "Connecter": "Connect", "Copier le lien de configuration": "Copy setup link", "Confidentialité et données personnelles": "Privacy and personal data", "Modèle à adapter et à faire valider par un professionnel. L’application enregistre pour chaque employé : nom, heures d’arrivée et de départ, motifs d’absence et congés. Si le gérant l’active, la position GPS est vérifiée au pointage mais n’est pas conservée. Seuls les détenteurs du code boutique ont accès aux données. Le journal des modifications est gardé 90 jours. Le gérant peut tout effacer depuis « Horaires, sites, paie et codes employés ».": "Template to adapt and have checked by a professional. For each employee the app records: name, arrival and departure times, absence reasons and leave. If the manager enables it, the GPS position is checked at check-in but is not stored. Only holders of the shop code can access the data. The change log is kept for 90 days.", "Paramètres": "Settings", "Langue": "Language", "Français": "Français", "English": "English", "Affichage": "Display", "Thème": "Theme", "Auto": "Auto", "Clair": "Light", "Sombre": "Dark", "Luminosité de l’application": "App brightness", "Assombrit seulement l’application. Pour la luminosité de l’écran du téléphone, utilisez ses réglages.": "Only dims the app. For your phone screen brightness, use the phone settings.", "Taille du texte": "Text size", "Petit": "Small", "Normal": "Normal", "Grand": "Large", "Très grand": "Extra large", "Couleur": "Colour", "Confort": "Comfort", "Réduire les animations": "Reduce animations", "Activé": "On", "Rétablir les réglages par défaut": "Restore default settings", "Espace employé": "Employee area", "🕒 Pointage": "🕒 Check-in", "📋 Aujourd’hui": "📋 Today", "⚙️ Connexion et infos": "⚙️ Connection and info", "🔐 Accès gérant (code)": "🔐 Manager access (code)", "👥 Équipe": "👥 Team", "📊 Bilan et rapports": "📊 Summary and reports", "💰 Horaires et paie": "💰 Hours and payroll", "Application": "Application", "🎛️ Paramètres": "🎛️ Settings", "Annuler": "Cancel", "Confirmer": "Confirm", "Sections de l’application": "App sections", "Retour": "Back", "Fermer cette page": "Close this page", "Mon nom": "My name", "Mon code personnel": "My personal code", "Type": "Type", "Motif (facultatif)": "Reason (optional)", "Motif": "Reason", "Boutique ou équipe (ex. Boutique BMS)": "Shop or team (e.g. BMS Shop)", "Boutique ou équipe": "Shop or team", "Date": "Date", "Rechercher un nom": "Search a name", "Filtrer par site": "Filter by site", "Nom de l’employé": "Employee name", "Site": "Site", "Rapport de présence": "Attendance report", "Mois": "Month", "Graphique des présences du mois": "Monthly attendance chart", "Numéros WhatsApp des gérants": "Managers’ WhatsApp numbers", "Jours fériés (AAAA-MM-JJ, séparés par des virgules)": "Public holidays (YYYY-MM-DD, comma-separated)", "Jours fériés": "Public holidays", "Sites, séparés par des virgules (facultatif)": "Sites, comma-separated (optional)", "Sites": "Sites", "Site à localiser": "Site to locate", "Codes des employés": "Employee codes", "Code gérant actuel": "Current manager code", "Nouveau code": "New code", "Nouveau code gérant": "New manager code", "Code actuel": "Current code", "Code de remise à zéro actuel": "Current reset code", "Nouveau code de remise à zéro": "New reset code", "Collez ici une sauvegarde pour la restaurer": "Paste a backup here to restore it", "Adresse du projet (https://xxxx.supabase.co)": "Project address (https://xxxx.supabase.co)", "Adresse du projet": "Project address", "Clé publique (anon ou publishable)": "Public key (anon or publishable)", "Clé publique": "Public key", "Code boutique (12 caractères minimum)": "Shop code (12 characters minimum)", "Code boutique": "Shop code", "Lien de configuration": "Setup link", "Vert": "Green", "Bleu": "Blue", "Violet": "Purple", "Retour : fermer le menu": "Back: close the menu", "Code": "Code", "Synchronisé à": "Synced at", "Hors ligne : sera synchronisé dès que possible": "Offline: will sync as soon as possible", "Mode local : les données restent sur cet appareil.": "Local mode: data stays on this device.", "Connexion…": "Connecting…", "Connexion impossible : vérifiez l’adresse, la clé et le code boutique.": "Cannot connect: check the address, the key and the shop code.", "Le code boutique doit faire au moins 12 caractères.": "The shop code must be at least 12 characters.", "À préciser": "To specify", "Trop d’essais : réessayez dans 15 minutes.": "Too many attempts: try again in 15 minutes.", "Aucun code gérant : tout le monde peut modifier la liste. Définissez un code ci-dessous.": "No manager code: anyone can edit the list. Set a code below.", "Mode gérant actif sur cet appareil.": "Manager mode is active on this device.", "Liste verrouillée : seul le gérant peut ajouter ou retirer des employés.": "List locked: only the manager can add or remove employees.", "Le code gérant nécessite la synchronisation (voir « Synchronisation entre appareils »).": "The manager code needs sync (see “Sync between devices”).", "Code incorrect.": "Incorrect code.", "Le nouveau code doit contenir au moins 4 caractères.": "The new code must have at least 4 characters.", "Échec : saisissez d’abord le code gérant actuel dans le premier champ (4 caractères minimum pour le nouveau).": "Failed: first enter the current manager code in the first field (at least 4 characters for the new one).", "Cet appareil est connecté : vous n’aurez plus à saisir ces informations.": "This device is connected: you will not need to enter this information again.", "Lien copié. Ouvrez-le une seule fois sur l’autre appareil : il se connecte seul. Gardez-le privé.": "Link copied. Open it once on the other device: it connects by itself. Keep it private.", "Copiez le lien affiché et ouvrez-le sur l’autre appareil.": "Copy the link shown and open it on the other device.", "Touchez chaque gérant pour envoyer le message.": "Tap each manager to send the message.", "Aucun employé pour le moment.": "No employees yet.", "Aucun employé": "No employees", "Aucun nom ne correspond.": "No name matches.", "La liste est vide. Ajoutez un premier nom ci-dessus.": "The list is empty. Add a first name above.", "Ce nom est déjà dans la liste.": "This name is already in the list.", "Pointage remis à zéro.": "Check-ins reset.", "Liste supprimée.": "List deleted.", "Confirmer la suppression": "Confirm deletion", "Rapport copié.": "Report copied.", "Sélectionnez le texte et copiez-le manuellement.": "Select the text and copy it manually.", "Sauvegarde créée : copiez ce texte et gardez-le en lieu sûr.": "Backup created: copy this text and keep it somewhere safe.", "Données restaurées.": "Data restored.", "Texte invalide : la restauration a échoué.": "Invalid text: restore failed.", "Tous les sites": "All sites", "Codes créés : notez-les maintenant, ils ne pourront plus être affichés.": "Codes created: write them down now, they can no longer be shown.", "Échec : déverrouillez d’abord l’espace gérant (code gérant obligatoire).": "Failed: unlock the manager area first (manager code required).", "Localisation refusée : autorisez-la dans le navigateur.": "Location denied: allow it in the browser.", "Zone désactivée pour ce site.": "Zone disabled for this site.", "Échec : code gérant requis.": "Failed: manager code required.", "Localisation en cours…": "Locating…", "Pointage en cours…": "Checking in…", "Absent (non pointé)": "Absent (not checked in)", "En congé": "On leave", "Code personnel incorrect.": "Incorrect personal code.", "Activez la localisation du téléphone pour pointer.": "Turn on your phone’s location to check in.", "Aucune arrivée enregistrée aujourd’hui.": "No arrival recorded today.", "Pointage impossible.": "Check-in not possible.", "Pointage hors ligne envoyé.": "Offline check-in sent.", "Choisissez votre nom et saisissez votre code.": "Choose your name and enter your code.", "Cochez d’abord l’autorisation ci-dessus.": "First tick the permission above.", "Pas de réseau : pointage gardé sur le téléphone, il sera envoyé dès le retour de la connexion.": "No network: check-in kept on the phone, it will be sent when the connection returns.", "accepté": "accepted", "refusé": "refused", "en attente": "pending", "Aucune demande en attente.": "No pending requests.", "Accepter": "Accept", "Refuser": "Refuse", "Choisissez votre nom, saisissez votre code et les deux dates.": "Choose your name, enter your code and both dates.", "Demande envoyée : le gérant doit l’accepter.": "Request sent: the manager must accept it.", "Trop d’essais : réessayez plus tard.": "Too many attempts: try again later.", "Demande impossible.": "Request not possible.", "Enregistré automatiquement ✓": "Saved automatically ✓", "Enregistrement impossible : vérifiez la connexion et le code gérant.": "Cannot save: check the connection and the manager code.", "Par défaut": "Default", "Site unique": "Single site", "Poste": "Position", "Téléphone": "Phone", "Taux/h": "Rate/h", "Début": "Start", "Fin": "End", "Jours": "Days", "Nouveau": "New", "Archiver": "Archive", "Réactiver": "Reactivate", "Paramètres enregistrés.": "Settings saved.", "Gérant connecté": "Manager signed in", "Sans code gérant": "No manager code", "Aucun code n’est défini. Définissez-le dans l’onglet Accès, rubrique « Code de remise à zéro ».": "No code is set. Set it in the Access tab, “Reset code” section.", "Aller à Accès": "Go to Access", "Trop d’essais": "Too many attempts", "Le code est bloqué quelques minutes. Réessayez plus tard.": "The code is blocked for a few minutes. Try again later.", "Saisissez le code de remise à zéro pour effacer les pointages du jour.": "Enter the reset code to clear today’s check-ins.", "Le code est bloqué pendant 5 minutes.": "The code is blocked for 5 minutes.", "Le code doit contenir au moins 4 caractères.": "The code must have at least 4 characters.", "Code de remise à zéro enregistré.": "Reset code saved.", "Code actuel incorrect.": "Current code incorrect.", "OK": "OK", "Présent": "Present", "Retard": "Late", "Absent": "Absent", "Sans motif": "No reason", "Congés": "Leave days", "Heures": "Hours", "H. sup": "Overtime", "Montant": "Amount", "Employé;Présent;Retard;Absent;Sans motif;Congés;Heures;H. sup": "Employee;Present;Late;Absent;No reason;Leave days;Hours;Overtime", ";Montant": ";Amount", "Feuille de présence": "Attendance sheet", "Date :": "Date:", "(aucun)": "(none)", "Bonjour": "Hello", ", votre code personnel de pointage (": ", your personal check-in code (", ") est :": ") is:", "Gardez-le secret et supprimez ce message après l’avoir mémorisé.": "Keep it secret and delete this message once memorised.", "Application :": "App:", "Pour connecter votre téléphone (une seule fois), ouvrez ce lien :": "To connect your phone (only once), open this link:", "Boutique BMS": "BMS Shop", "BMS – Présence du personnel": "BMS – Staff attendance"};
+var PAT=[
+ [/^Synchronisé à (.+)$/,"Synced at $1"],
+ [/^(\d+) numéro\(s\) enregistré\(s\)\.$/,"$1 number(s) saved."],
+ [/^Envoyer à \+(\d+)$/,"Send to +$1"],
+ [/^(\d+) sur (\d+) pointés$/,"$1 of $2 checked in"],
+ [/^(\d+) employé\(s\) restent à pointer\.$/,"$1 employee(s) still to check in."],
+ [/^(\d+) nom\(s\) ajouté\(s\)\.$/,"$1 name(s) added."],
+ [/^Bilan de (\S+) prêt : copiez-le puis collez-le dans Excel\.$/,"Summary for $1 ready: copy it and paste it into Excel."],
+ [/^Zone enregistrée \(rayon (\d+) m\) : les pointages hors zone seront refusés\.$/,"Zone saved (radius $1 m): check-ins outside the zone will be refused."],
+ [/^Vous êtes trop loin du lieu de travail(?: \((\d+) m\))?\.$/,function(m,d){return "You are too far from the workplace"+(d?" ("+d+" m)":"")+"."}],
+ [/^Un pointage hors ligne a été refusé : (.*)$/,function(m,r){return "An offline check-in was refused: "+T(r)}],
+ [/^Arrivée déjà enregistrée à (\S+)\.$/,"Arrival already recorded at $1."],
+ [/^Arrivée enregistrée à (\S+) \(en retard\)\.$/,"Arrival recorded at $1 (late)."],
+ [/^Arrivée enregistrée à (\S+)\. Bonne journée !$/,"Arrival recorded at $1. Have a good day!"],
+ [/^Départ enregistré à (\S+)\. À demain !$/,"Departure recorded at $1. See you tomorrow!"],
+ [/^WhatsApp ouvert pour (.+) : appuyez sur Envoyer\.$/,"WhatsApp opened for $1: tap Send."],
+ [/^Pas de numéro pour (.+) : choisissez le contact dans WhatsApp, ou saisissez son téléphone dans le tableau \(enregistré automatiquement\)\.$/,"No number for $1: pick the contact in WhatsApp, or enter their phone in the table (saved automatically)."],
+ [/^Code incorrect \((\d)\/5\)\.$/,"Incorrect code ($1/5)."],
+ [/^Statut de (.+)$/,"Status of $1"],
+ [/^Retirer (.+)$/,"Remove $1"],
+ [/^• (.*) — (en attente|accepté|refusé)$/,function(m,a,b){return "• "+a.replace(/Congé|Maladie|Permission|Autre/g,T)+" — "+T(b)}],
+ [/^(.+) \(archivé\)$/,"$1 (archived)"],
+ [/^(\S+) : (\d+) présents, (\d+) retards, (\d+) absents$/,"$1: $2 present, $3 late, $4 absent"]
+];
+function T(s){if(typeof PREF==="undefined"||PREF.lang!=="en")return s;var k=String(s).trim();if(!k)return s;
+  if(Object.prototype.hasOwnProperty.call(FR2EN,k)){var v=FR2EN[k];return String(s).replace(k,function(){return v})}
+  for(var i=0;i<PAT.length;i++){var m=k.match(PAT[i][0]);if(m){var r=typeof PAT[i][1]==="function"?PAT[i][1].apply(null,m):k.replace(PAT[i][0],PAT[i][1]);return String(s).replace(k,function(){return r})}}
+  return s}
+var ATTRS=["placeholder","aria-label","title","alt"],trBusy=false;
+function trText(n){var v=n.nodeValue;if(n.__tv!==undefined&&n.__tv===v)return;var t=T(v);if(t!==v){n.__fr=v;n.__tv=t;n.nodeValue=t}else{n.__fr=undefined;n.__tv=undefined}}
+function trAttr(el){ATTRS.forEach(function(a){var v=el.getAttribute(a);if(v===null)return;var o=el.__fa||(el.__fa={}),c=o[a];if(c&&c.tv===v)return;var t=T(v);if(t!==v){o[a]={fr:v,tv:t};el.setAttribute(a,t)}else delete o[a]})}
+function trTree(root){if(!root)return;if(root.nodeType===3){if(root.parentNode&&/^(SCRIPT|STYLE)$/.test(root.parentNode.tagName))return;trText(root);return}
+  if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE)$/.test(root.tagName))return;
+  var w=document.createTreeWalker(root,5),n=w.currentNode;
+  do{if(n.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))trText(n)}else if(n.nodeType===1)trAttr(n)}while(n=w.nextNode())}
+function untr(){var w=document.createTreeWalker(document.body,5),n=w.currentNode;
+  do{if(n.nodeType===3){if(n.__fr!==undefined&&n.nodeValue===n.__tv){n.nodeValue=n.__fr}n.__fr=undefined;n.__tv=undefined}
+     else if(n.nodeType===1&&n.__fa){Object.keys(n.__fa).forEach(function(a){var c=n.__fa[a];if(n.getAttribute(a)===c.tv)n.setAttribute(a,c.fr)});n.__fa=null}}while(n=w.nextNode())}
+var trObs=null;
+function applyLang(){document.title=T("BMS – Présence du personnel");
+  if(typeof PREF==="undefined")return;
+  if(PREF.lang==="en"){trTree(document.body);
+    if(!trObs&&window.MutationObserver){trObs=new MutationObserver(function(ms){if(PREF.lang!=="en")return;ms.forEach(function(m){
+      if(m.type==="characterData")trText(m.target);else if(m.type==="attributes")trAttr(m.target);else m.addedNodes.forEach(function(x){trTree(x)})})});
+      trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}}
+  else{untr();document.title="BMS – Présence du personnel"}}
+function waNum(t){var d=String(t||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.length===9&&d[0]==="7")d="221"+d;return d}
+$("mgrTable").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.wa)return;
+  var id=b.dataset.wa,p=S.people.filter(function(x){return x.id===id})[0],pin=PINS[id];if(!p||!pin)return;
+  var n=waNum((FICHES[id]||{}).tel),base=location.origin+location.pathname,
+  msg=T("Bonjour")+" "+p.n+T(", votre code personnel de pointage (")+(S.session||"BMS")+T(") est :")+" "+pin+"\n"+T("Gardez-le secret et supprimez ce message après l’avoir mémorisé.")+"\n"+T("Application :")+" "+base;
+  if($("waCfg").checked&&CFG.url)msg+="\n"+T("Pour connecter votre téléphone (une seule fois), ouvrez ce lien :")+" "+base+"#cfg="+btoa(unescape(encodeURIComponent(JSON.stringify(CFG))));
+  window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank");
+  $("payMsg").textContent=n?"WhatsApp ouvert pour "+p.n+" : appuyez sur Envoyer.":"Pas de numéro pour "+p.n+" : choisissez le contact dans WhatsApp, ou saisissez son téléphone dans le tableau (enregistré automatiquement)."});
+load();S.hist=S.hist||{};S.hol=S.hol||[];S.sites=S.sites||[];S.cfg=Object.assign({start:"08:00",tol:10,end:"17:00",tz:"Africa/Dakar",strict:false,days:[1,2,3,4,5,6],hrs:8},S.cfg||{});if(!S.cfg.autoFrom)S.cfg.autoFrom=today();if(S.date)snap();S.date=today();applyDate();if(!S.session)S.session="Boutique BMS";$("month").value=S.date.slice(0,7);
+$("session").value=S.session||"";$("date").value=S.date;prefsLoad();applyPrefs();render();cfgLoad();fillCfg();startSync(true);var sv="";try{sv=localStorage.getItem("bms-view")||""}catch(e){}initView(sv);
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
